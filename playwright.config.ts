@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 // Local: Edge instalado (sem baixar navegador). CI: Chromium do Playwright.
-// Reaproveita o next dev se já estiver em :3000; senão sobe o build de produção.
+// Reaproveita o next dev se já estiver em :3000; senão exporta (out/) e serve estático, como no Pages (ADR 008).
 export default defineConfig({
   testDir: 'tests/e2e',
   testMatch: '**/*.e2e.ts',

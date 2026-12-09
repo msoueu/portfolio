@@ -1,6 +1,6 @@
 # ADR 006 · Stack
 
-- Estado: Aceito
+- Estado: Parcialmente substituído por [008](008-github-pages.md) (hospedagem)
 - Data: 2026-12-09
 
 ## Contexto

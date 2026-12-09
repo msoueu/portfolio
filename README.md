@@ -4,7 +4,7 @@ Portfólio pessoal e vitrine de serviços: sites sob medida com foco em UI/UX.
 
 ## Stack
 
-Next.js 15 (App Router), React 19, TypeScript e Tailwind CSS v4, publicado na Cloudflare Workers via OpenNext.
+Next.js 15 (App Router), React 19, TypeScript e Tailwind CSS v4, exportado como site estático e publicado no GitHub Pages.
 Decisões em [docs/adr](docs/adr/README.md).
 
 ## Como rodar
@@ -18,7 +18,16 @@ npm run dev
 
 O site abre em http://localhost:3000.
 
-Prévia no ambiente da Cloudflare: `npm run preview`. Publicar: `npm run deploy`.
+Versão de produção: `npm run build` gera o site estático em `out/`, e `npm run start` serve essa pasta.
+
+## Como publicar (GitHub Pages)
+
+O deploy roda pelo GitHub Actions a cada push na `main`, depois do lint, dos testes e do axe. Para ligar:
+
+1. No GitHub, **Settings > Pages > Build and deployment > Source**: escolha **GitHub Actions**.
+2. Em **Settings > Secrets and variables > Actions > Variables**, crie a variável `PAGES_DEPLOY` com o valor `true`.
+
+O site fica em https://msoueu.github.io/portfolio/.
 
 ## Estrutura
 

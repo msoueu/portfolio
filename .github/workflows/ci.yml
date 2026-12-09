@@ -34,11 +34,11 @@ jobs:
       # --max-warnings 0 + jsx-a11y strict: aviso de acessibilidade também reprova
       - run: npm run lint
       - run: npm test
-      # Roda `npm run build` (tipos inclusos) e gera o pacote do Worker que o deploy usa
-      - run: npx opennextjs-cloudflare build
+      # Export estático (tipos inclusos); falha se out/ não sair
+      - run: npm run build && test -f out/index.html
 
   e2e:
-    # Playwright + axe (gate "axe sem violações") contra o build de produção
+    # Playwright + axe (gate "axe sem violações") contra o site exportado em out/, servido sem basePath
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -57,14 +57,20 @@ jobs:
           retention-days: 7
 
   deploy:
-    # CD desligado até a E5-07: ligue com a variável de repositório CF_DEPLOY=true
-    # e os segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID.
+    # ADR 008: GitHub Pages. Desligado até a E5-07: ligue com a variável de repositório PAGES_DEPLOY=true
+    # e Settings > Pages > Source = GitHub Actions.
     needs: [validar, e2e]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_DEPLOY == 'true'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_DEPLOY == 'true'
     runs-on: ubuntu-latest
-    environment: production
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     concurrency:
-      group: deploy-production
+      group: pages
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
@@ -73,7 +79,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run deploy
+      - uses: actions/configure-pages@v5
+      - run: npm run build
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEXT_PUBLIC_BASE_PATH: /portfolio
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,14 +1,22 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
+// ADR 008: o Pages não deixa configurar cabeçalhos, então a CSP vai por <meta>.
+// form-action 'none': o contato só abre o WhatsApp pelo JavaScript (ADR 005). frame-ancestors não vale em <meta>.
+const CSP = "base-uri 'self'; object-src 'none'; form-action 'none'";
+
 export const metadata: Metadata = {
   title: 'Emylaine Felix · Portfólio',
   description: 'Sites sob medida com foco em UI/UX.',
+  referrer: 'strict-origin-when-cross-origin',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR">
+      <head>
+        <meta httpEquiv="Content-Security-Policy" content={CSP} />
+      </head>
       <body className="bg-fundo text-texto antialiased">
         {/* Guardrail 3: primeiro Tab da página pula a navegação (padrão da confeitaria) */}
         <a

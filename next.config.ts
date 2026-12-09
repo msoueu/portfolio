@@ -1,24 +1,16 @@
 import type { NextConfig } from 'next';
-import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
 
-// Cabeçalhos de segurança, os mesmos do site da Lays.
-// form-action 'none': o formulário de contato só abre o WhatsApp pelo JavaScript (ADR 005).
-const seguranca = [
-  { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
-  { key: 'X-Content-Type-Options', value: 'nosniff' },
-  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  { key: 'X-Frame-Options', value: 'DENY' },
-  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
-  { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'none'" },
-];
+// ADR 008: site 100% estático no GitHub Pages. No Pages o endereço é /portfolio; local fica vazio.
+const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const nextConfig: NextConfig = {
+  output: 'export',
+  basePath: base,
+  assetPrefix: base || undefined,
+  trailingSlash: true,
+  // O Pages não otimiza imagens; os screenshots já saem prontos em AVIF/WebP (E1-07)
+  images: { unoptimized: true },
   poweredByHeader: false,
-  async headers() {
-    return [{ source: '/:path*', headers: seguranca }];
-  },
 };
 
 export default nextConfig;
-
-initOpenNextCloudflareForDev();
