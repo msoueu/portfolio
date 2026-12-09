@@ -9,7 +9,10 @@
     "lint": "eslint --max-warnings 0",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test a11y"
   },
   "dependencies": {
     "next": "15.5.29",
@@ -17,8 +20,10 @@
     "react-dom": "19.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/eslintrc": "^3",
     "@opennextjs/cloudflare": "^1.20.16",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^22.20.5",
     "@types/react": "^19",
@@ -28,6 +33,7 @@
     "eslint-plugin-jsx-a11y": "6.10.2",
     "tailwindcss": "^4",
     "typescript": "^5",
+    "vitest": "^5.1.2",
     "wrangler": "^4.158.0"
   },
   "overrides": {
