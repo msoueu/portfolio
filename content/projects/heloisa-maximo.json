@@ -1,0 +1,38 @@
+{
+  "slug": "heloisa-maximo",
+  "titulo": "Heloisa Maximo Advocacia",
+  "cliente": "Heloisa Maximo, advogada criminalista",
+  "nicho": "Advocacia criminal",
+  "publico": "Famílias e pessoas em urgência criminal, no celular e com medo, e clientes que pesquisam e comparam advogados com calma.",
+  "problema": "Quem está numa prisão em flagrante ou investigação precisa achar o contato da advogada em segundos, e a publicidade é limitada pelo Código de Ética da OAB e pelo Provimento nº 205/2021.",
+  "solucao": "Site institucional sóbrio, com plantão e WhatsApp sempre à mão, autoridade construída só com fatos reais da trajetória e uma estátua da Justiça em 3D que carrega sob demanda sem pesar a página.",
+  "stack": ["React 19 (Create React App)", "Three.js", "React Three Fiber", "drei", "Supabase", "Vercel"],
+  "destaques": [
+    "Estátua da Justiça em 3D sobre uma base que gira, carregada sob demanda",
+    "Tema claro e escuro com a identidade bordô e dourado",
+    "Painel de edição com login, para a advogada atualizar o conteúdo",
+    "Conteúdo dentro das regras de publicidade da OAB: sem promessa de resultado nem captação"
+  ],
+  "acessibilidade": [
+    "Meta WCAG 2.2 AA com contraste de 7:1 no texto corrido",
+    "Tamanhos em rem, respeitando a fonte do navegador e zoom até 200%",
+    "Navegação completa por teclado, foco visível e leitor de tela",
+    "Alvos de toque grandes e respeito a prefers-reduced-motion",
+    "Nenhuma informação fica só na estátua ou depende de animação"
+  ],
+  "fontes": [
+    { "familia": "Georgia", "papel": "títulos (serifada)" },
+    { "familia": "Fonte do sistema (Segoe UI, Roboto)", "papel": "texto corrido" }
+  ],
+  "cores": [
+    { "nome": "Bordô (fundo)", "hex": "#3e282c" },
+    { "nome": "Dourado", "hex": "#c9b99a" },
+    { "nome": "Dourado vivo", "hex": "#e6cf9f" },
+    { "nome": "Marfim", "hex": "#f5f0eb" },
+    { "nome": "Fundo do tema escuro", "hex": "#0a0909" }
+  ],
+  "links": { "site": "https://advheloisamaximo.vercel.app", "repo": "https://github.com/msoueu/site-heloisa-maximo" },
+  "screenshots": [],
+  "autorizado": false,
+  "ano": 2026
+}

@@ -1,0 +1,31 @@
+export type Dispositivo = 'celular' | 'computador';
+
+export interface Screenshot {
+  /** Caminho sem extensão em public/shots/<slug>/, servido como .avif e .webp */
+  arquivo: string;
+  /** Descreve o que a tela mostra, nunca "print do site" (E1-09) */
+  alt: string;
+  dispositivo: Dispositivo;
+  pagina: string;
+}
+
+export interface Projeto {
+  slug: string;
+  titulo: string;
+  cliente: string;
+  nicho: string;
+  publico: string;
+  problema: string;
+  solucao: string;
+  stack: string[];
+  destaques: string[];
+  /** Obrigatório e não vazio: o que o case entrega de acessível */
+  acessibilidade: string[];
+  fontes: { familia: string; papel: string }[];
+  cores: { nome: string; hex: string }[];
+  links: { site?: string; repo?: string };
+  screenshots: Screenshot[];
+  /** Fica false até a cliente autorizar (content/autorizacoes.md); false = case fora do site */
+  autorizado: boolean;
+  ano: number;
+}
