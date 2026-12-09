@@ -11,3 +11,14 @@ for (const rota of rotas) {
     expect(violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
   });
 }
+
+test('primeiro Tab foca o link de pular para o conteúdo e ele leva ao main', async ({ page }, info) => {
+  test.skip(info.project.name === 'celular', 'teclado físico só no computador');
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const pular = page.getByRole('link', { name: 'Pular para o conteúdo' });
+  await expect(pular).toBeFocused();
+  await expect(pular).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#conteudo')).toBeFocused();
+});

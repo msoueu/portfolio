@@ -7,6 +7,17 @@
   --color-destaque: #b4462f;
 }
 
+/* Guardrail 4: anel de foco global. Outline segue a forma do elemento, então pílula continua pílula. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-destaque);
+    outline-offset: 3px;
+  }
+  :focus:not(:focus-visible) { outline: none; }
+  /* O main só recebe foco pelo skip link; anel nele seria a página inteira contornada */
+  main:focus { outline: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
