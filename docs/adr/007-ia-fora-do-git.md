@@ -12,9 +12,14 @@ na pasta. Parte disso entrou no git por engano na confeitaria.
 
 O `.gitignore` bloqueia desde o primeiro commit: pastas de ferramentas de IA (`.claude/`, `.impeccable/`,
 `.taste-skill/`, `.cursor/` e afins), arquivos de instrução (`CLAUDE.md`, `AGENTS.md`, `PRODUCT.md`, `DESIGN.md`),
-prompts (`PROMPT*.md`, `prompt*.txt`, `*.prompt.md`, `prompts/`, `ai-notes/`) e o briefing `portfolio-base.txt`.
+prompts (`PROMPT*.md`, `prompt*.txt`, `*.prompt.md`, `prompts/`, `ai-notes/`), o briefing `portfolio-base.txt` e os
+arquivos de contexto que as sessões de IA usam para planejar (`docs/CONTEXT.md`, `docs/GUARDRAILS.md`, `docs/GATES.md`,
+`docs/TASKS.md`). Os ADRs continuam versionados.
+
+Commits não levam linha `Co-Authored-By` de IA: o histórico mostra só a autora.
 
 ## Consequências
 
 - O repositório público mostra só o código e o conteúdo do site.
+- Os quatro arquivos de contexto foram tirados de todo o histórico em 2026-12-09, e o CI reprova se voltarem.
 - Antes de cada commit, conferir com `git status` que nada de IA escapou.

@@ -1,4 +1,4 @@
-# Gate base contínuo (docs/GATES.md): roda em todo push e PR.
+# Gate base contínuo: roda em todo push e PR.
 name: CI
 
 on:

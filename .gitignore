@@ -25,6 +25,11 @@ prompt*.txt
 *.prompt.md
 # briefing base do portfólio (script de IA)
 portfolio-base.txt
+# contexto de IA (ADR 007): planejamento usado pelas sessões, fica só local
+/docs/CONTEXT.md
+/docs/GUARDRAILS.md
+/docs/GATES.md
+/docs/TASKS.md
 
 # ---------------------------------------------------------------
 # Dependências

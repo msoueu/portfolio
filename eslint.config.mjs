@@ -10,7 +10,7 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
-  // jsx-a11y strict: acessibilidade é requisito do portfólio (GUARDRAILS), não só aviso
+  // jsx-a11y strict: acessibilidade é requisito do portfólio, não só aviso
   ...compat.extends("next/core-web-vitals", "next/typescript", "plugin:jsx-a11y/strict"),
   {
     ignores: [
