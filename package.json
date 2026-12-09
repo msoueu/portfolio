@@ -12,7 +12,9 @@
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "test:a11y": "playwright test a11y"
+    "test:a11y": "playwright test a11y",
+    "shots": "node --experimental-strip-types --no-warnings scripts/screenshots.ts",
+    "shots:otimizar": "node scripts/otimizar-shots.mjs"
   },
   "dependencies": {
     "next": "15.5.29",
@@ -31,6 +33,7 @@
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
     "eslint-plugin-jsx-a11y": "6.10.2",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^5.1.2",
