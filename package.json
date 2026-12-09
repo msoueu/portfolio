@@ -29,5 +29,11 @@
     "tailwindcss": "^4",
     "typescript": "^5",
     "wrangler": "^4.158.0"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.34"
+    },
+    "terser": "^5.51.4"
   }
 }
