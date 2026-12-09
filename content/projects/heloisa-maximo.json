@@ -6,7 +6,14 @@
   "publico": "Famílias e pessoas em urgência criminal, no celular e com medo, e clientes que pesquisam e comparam advogados com calma.",
   "problema": "Quem está numa prisão em flagrante ou investigação precisa achar o contato da advogada em segundos, e a publicidade é limitada pelo Código de Ética da OAB e pelo Provimento nº 205/2021.",
   "solucao": "Site institucional sóbrio, com plantão e WhatsApp sempre à mão, autoridade construída só com fatos reais da trajetória e uma estátua da Justiça em 3D que carrega sob demanda sem pesar a página.",
-  "stack": ["React 19 (Create React App)", "Three.js", "React Three Fiber", "drei", "Supabase", "Vercel"],
+  "stack": [
+    "React 19 (Create React App)",
+    "Three.js",
+    "React Three Fiber",
+    "drei",
+    "Supabase",
+    "Vercel"
+  ],
   "destaques": [
     "Estátua da Justiça em 3D sobre uma base que gira, carregada sob demanda",
     "Tema claro e escuro com a identidade bordô e dourado",
@@ -21,18 +28,79 @@
     "Nenhuma informação fica só na estátua ou depende de animação"
   ],
   "fontes": [
-    { "familia": "Georgia", "papel": "títulos (serifada)" },
-    { "familia": "Fonte do sistema (Segoe UI, Roboto)", "papel": "texto corrido" }
+    {
+      "familia": "EB Garamond",
+      "papel": "títulos (serifada, escolhida no painel)"
+    },
+    {
+      "familia": "Nunito Sans",
+      "papel": "texto corrido e navegação"
+    }
   ],
   "cores": [
-    { "nome": "Bordô (fundo)", "hex": "#3e282c" },
-    { "nome": "Dourado", "hex": "#c9b99a" },
-    { "nome": "Dourado vivo", "hex": "#e6cf9f" },
-    { "nome": "Marfim", "hex": "#f5f0eb" },
-    { "nome": "Fundo do tema escuro", "hex": "#0a0909" }
+    {
+      "nome": "Bordô (fundo)",
+      "hex": "#3e282c"
+    },
+    {
+      "nome": "Dourado",
+      "hex": "#c9b99a"
+    },
+    {
+      "nome": "Dourado vivo",
+      "hex": "#e6cf9f"
+    },
+    {
+      "nome": "Marfim",
+      "hex": "#f5f0eb"
+    },
+    {
+      "nome": "Fundo do tema escuro",
+      "hex": "#0a0909"
+    }
   ],
-  "links": { "site": "https://advheloisamaximo.vercel.app", "repo": "https://github.com/msoueu/site-heloisa-maximo" },
-  "screenshots": [],
+  "links": {
+    "site": "https://advheloisamaximo.vercel.app",
+    "repo": "https://github.com/msoueu/site-heloisa-maximo"
+  },
+  "screenshots": [
+    {
+      "arquivo": "shots/heloisa-maximo/home-computador",
+      "alt": "Página inicial da Heloisa Maximo Advocacia no computador: fundo bordô, nome da advogada em serifada grande à esquerda e, à direita, a estátua da Justiça em 3D sobre uma base dourada, com o botão \"Falar no WhatsApp\" e os selos de plantão 24h e atendimento confidencial.",
+      "dispositivo": "computador",
+      "pagina": "home"
+    },
+    {
+      "arquivo": "shots/heloisa-maximo/home-celular",
+      "alt": "Página inicial da Heloisa Maximo Advocacia no celular: a estátua da Justiça em 3D ocupa a tela sobre a base dourada, com o nome da advogada embaixo e os botões redondos de WhatsApp e de conteúdo fixos no canto.",
+      "dispositivo": "celular",
+      "pagina": "home"
+    },
+    {
+      "arquivo": "shots/heloisa-maximo/sobre-computador",
+      "alt": "Página Sobre no computador: aviso de plantão 24h com o horário de Brasília, nome e registro na OAB/SE à esquerda e foto da advogada à direita, antes da seção Trajetória.",
+      "dispositivo": "computador",
+      "pagina": "sobre"
+    },
+    {
+      "arquivo": "shots/heloisa-maximo/sobre-celular",
+      "alt": "Página Sobre no celular: aviso de plantão 24h com o horário de Brasília, nome, área de atuação e registro na OAB/SE em texto grande, seguidos da foto da advogada.",
+      "dispositivo": "celular",
+      "pagina": "sobre"
+    },
+    {
+      "arquivo": "shots/heloisa-maximo/atuacao-computador",
+      "alt": "Página Atuação no computador: título \"Defesa em todas as fases do processo penal\" e cartões escuros com as áreas Lei de Drogas, Cannabis Medicinal, Habeas Corpus e Recursos e Assistência à Vítima.",
+      "dispositivo": "computador",
+      "pagina": "atuacao"
+    },
+    {
+      "arquivo": "shots/heloisa-maximo/atuacao-celular",
+      "alt": "Página Atuação no celular: título \"Defesa em todas as fases do processo penal\" em serifada grande e o primeiro cartão, Lei de Drogas, em largura total.",
+      "dispositivo": "celular",
+      "pagina": "atuacao"
+    }
+  ],
   "autorizado": false,
   "ano": 2026
 }

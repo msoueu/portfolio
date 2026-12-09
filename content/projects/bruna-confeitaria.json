@@ -6,7 +6,17 @@
   "publico": "Clientes de Estância/SE que chegam pelo Instagram ou WhatsApp, no celular, sem querer criar conta, e a Bruna e a ajudante operando o painel pelo celular.",
   "problema": "O cardápio vivia em plataforma de terceiros e o pedido tinha que ser refeito à mão no WhatsApp.",
   "solucao": "Site próprio com cardápio de fotos e preços reais, sacola que vira uma mensagem pronta no WhatsApp da loja e checkout próprio com Pix e cartão pela InfinitePay, mais painel de pedidos.",
-  "stack": ["Next.js 15", "TypeScript", "Tailwind CSS v4", "GSAP e ScrollTrigger", "Cloudflare Workers (OpenNext)", "Cloudflare D1", "Leaflet", "Vitest", "Playwright"],
+  "stack": [
+    "Next.js 15",
+    "TypeScript",
+    "Tailwind CSS v4",
+    "GSAP e ScrollTrigger",
+    "Cloudflare Workers (OpenNext)",
+    "Cloudflare D1",
+    "Leaflet",
+    "Vitest",
+    "Playwright"
+  ],
   "destaques": [
     "Cardápio com sacola e pedido montado direto no WhatsApp da loja",
     "Checkout próprio com Pix e crédito pela InfinitePay, acompanhamento por link e comprovante em PDF",
@@ -23,23 +33,98 @@
     "Skip link para o conteúdo"
   ],
   "fontes": [
-    { "familia": "Fredoka", "papel": "títulos" },
-    { "familia": "Open Sans", "papel": "texto corrido" },
-    { "familia": "Cinzel", "papel": "letreiro" },
-    { "familia": "Sacramento", "papel": "destaques manuscritos" },
-    { "familia": "Gochi Hand", "papel": "cardápio" },
-    { "familia": "Quicksand", "papel": "rótulos arredondados" }
+    {
+      "familia": "Fredoka",
+      "papel": "títulos"
+    },
+    {
+      "familia": "Open Sans",
+      "papel": "texto corrido"
+    },
+    {
+      "familia": "Cinzel",
+      "papel": "letreiro"
+    },
+    {
+      "familia": "Sacramento",
+      "papel": "destaques manuscritos"
+    },
+    {
+      "familia": "Gochi Hand",
+      "papel": "cardápio"
+    },
+    {
+      "familia": "Quicksand",
+      "papel": "rótulos arredondados"
+    }
   ],
   "cores": [
-    { "nome": "Creme (fundo)", "hex": "#fbf5ef" },
-    { "nome": "Chocolate (texto)", "hex": "#3a1d14" },
-    { "nome": "Marrom (primária)", "hex": "#5a2a1e" },
-    { "nome": "Rosé (destaque e foco)", "hex": "#9a4648" },
-    { "nome": "Rosé do logo", "hex": "#d4847a" },
-    { "nome": "Blush", "hex": "#efc4bb" }
+    {
+      "nome": "Creme (fundo)",
+      "hex": "#fbf5ef"
+    },
+    {
+      "nome": "Chocolate (texto)",
+      "hex": "#3a1d14"
+    },
+    {
+      "nome": "Marrom (primária)",
+      "hex": "#5a2a1e"
+    },
+    {
+      "nome": "Rosé (destaque e foco)",
+      "hex": "#9a4648"
+    },
+    {
+      "nome": "Rosé do logo",
+      "hex": "#d4847a"
+    },
+    {
+      "nome": "Blush",
+      "hex": "#efc4bb"
+    }
   ],
-  "links": { "site": "https://www.confeitariadabruna.workers.dev" },
-  "screenshots": [],
+  "links": {
+    "site": "https://www.confeitariadabruna.workers.dev"
+  },
+  "screenshots": [
+    {
+      "arquivo": "shots/bruna-confeitaria/home-computador",
+      "alt": "Página inicial da Bruna Confeitaria no computador: foto grande de bolo rosa, coxinhas e brigadeiros, com um balão creme que escorre como cobertura trazendo o logo, a frase \"Bolos, doces e salgados feitos à mão em Estância desde 2017\" e o botão \"Ver cardápio\".",
+      "dispositivo": "computador",
+      "pagina": "home"
+    },
+    {
+      "arquivo": "shots/bruna-confeitaria/home-celular",
+      "alt": "Página inicial da Bruna Confeitaria no celular: balão creme com o logo e o botão \"Ver cardápio\" sobre a foto de salgados e brigadeiros, seguido do início do cardápio e dos botões flutuantes de sacola e WhatsApp.",
+      "dispositivo": "celular",
+      "pagina": "home"
+    },
+    {
+      "arquivo": "shots/bruna-confeitaria/cardapio-computador",
+      "alt": "Cardápio no computador: título manuscrito, chips de categorias como Caixas de doces, Bolo vulcão e Salgadinhos, e os primeiros produtos com foto redonda, preço em reais e botão \"Adicionar\".",
+      "dispositivo": "computador",
+      "pagina": "cardapio"
+    },
+    {
+      "arquivo": "shots/bruna-confeitaria/cardapio-celular",
+      "alt": "Cardápio no celular: aviso de pronta entrega e encomenda, chips de categoria que rolam de lado e a lista de caixas de doces com foto, preço e botão de adicionar.",
+      "dispositivo": "celular",
+      "pagina": "cardapio"
+    },
+    {
+      "arquivo": "shots/bruna-confeitaria/encomendar-computador",
+      "alt": "Página de encomendas no computador: título \"Encomende seu bolo ou caixa festa\" com destaque rosé sublinhado à mão, texto explicando o pedido pelo WhatsApp e o banner vermelho de encomendas de Natal.",
+      "dispositivo": "computador",
+      "pagina": "encomendar"
+    },
+    {
+      "arquivo": "shots/bruna-confeitaria/encomendar-celular",
+      "alt": "Página de encomendas no celular: título \"Encomende seu bolo ou caixa festa\" centralizado, explicação do bolo temático e o início do banner vermelho de encomendas de Natal.",
+      "dispositivo": "celular",
+      "pagina": "encomendar"
+    }
+  ],
   "autorizado": false,
   "ano": 2026
 }

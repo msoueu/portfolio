@@ -6,7 +6,15 @@
   "publico": "Quem pesquisa estilo de tatuagem e quer pedir orçamento.",
   "problema": "A Lays queria um site no layout que ela mesma mandou, para mostrar os trabalhos e receber pedidos de orçamento.",
   "solucao": "Site de uma página seguindo o layout da cliente, com abertura animada, Sobre, Trabalhos e orçamento pelo direct do Instagram, montado sobre o esqueleto da confeitaria.",
-  "stack": ["Next.js 15", "TypeScript", "Cloudflare Workers (OpenNext)", "Cloudflare D1", "Cloudflare KV", "Vitest", "Playwright"],
+  "stack": [
+    "Next.js 15",
+    "TypeScript",
+    "Cloudflare Workers (OpenNext)",
+    "Cloudflare D1",
+    "Cloudflare KV",
+    "Vitest",
+    "Playwright"
+  ],
   "destaques": [
     "Abertura animada com galhos vermelhos e flor girando",
     "Layout enviado pela própria cliente, com o tubarão em pontilhismo tirado da logo dela",
@@ -21,19 +29,82 @@
     "Respeito a prefers-reduced-motion"
   ],
   "fontes": [
-    { "familia": "Archivo Black", "papel": "títulos" },
-    { "familia": "Archivo", "papel": "texto corrido" },
-    { "familia": "Permanent Marker", "papel": "marcador / destaques" }
+    {
+      "familia": "Archivo Black",
+      "papel": "títulos"
+    },
+    {
+      "familia": "Archivo",
+      "papel": "texto corrido"
+    },
+    {
+      "familia": "Permanent Marker",
+      "papel": "marcador / destaques"
+    }
   ],
   "cores": [
-    { "nome": "Papel (fundo)", "hex": "#dfd9d5" },
-    { "nome": "Tinta (texto)", "hex": "#151414" },
-    { "nome": "Vermelho", "hex": "#9e1c1f" },
-    { "nome": "Vermelho vivo", "hex": "#ee0f0f" },
-    { "nome": "Cinza", "hex": "#4a4744" }
+    {
+      "nome": "Papel (fundo)",
+      "hex": "#dfd9d5"
+    },
+    {
+      "nome": "Tinta (texto)",
+      "hex": "#151414"
+    },
+    {
+      "nome": "Vermelho",
+      "hex": "#9e1c1f"
+    },
+    {
+      "nome": "Vermelho vivo",
+      "hex": "#ee0f0f"
+    },
+    {
+      "nome": "Cinza",
+      "hex": "#4a4744"
+    }
   ],
-  "links": { "site": "https://laysart-ttt.laysart-ttt.workers.dev" },
-  "screenshots": [],
+  "links": {
+    "site": "https://laysart-ttt.laysart-ttt.workers.dev"
+  },
+  "screenshots": [
+    {
+      "arquivo": "shots/lays-art/home-computador",
+      "alt": "Página inicial da laysart.ttt no computador: fundo de papel granulado, nome \"Lays Art.ttt Tattoo\" em letras pretas e vermelhas à esquerda e, à direita, o tubarão em pontilhismo com uma flor de spray vermelha.",
+      "dispositivo": "computador",
+      "pagina": "home"
+    },
+    {
+      "arquivo": "shots/lays-art/home-celular",
+      "alt": "Página inicial da laysart.ttt no celular: nome do estúdio e a frase \"Sua ideia. Minha arte. Na sua pele.\" no alto, o tubarão em pontilhismo com a flor vermelha embaixo e a faixa preta de serviços.",
+      "dispositivo": "celular",
+      "pagina": "home"
+    },
+    {
+      "arquivo": "shots/lays-art/sobre-computador",
+      "alt": "Seção Sobre no computador: faixa preta com os quatro serviços em ícones, texto de apresentação da Lays à esquerda e foto em preto e branco dela tatuando, de máscara e luvas, à direita.",
+      "dispositivo": "computador",
+      "pagina": "sobre"
+    },
+    {
+      "arquivo": "shots/lays-art/sobre-celular",
+      "alt": "Seção Sobre no celular: título \"Sobre a Lays\" com a flor de spray vermelha, texto de apresentação e foto em preto e branco dela tatuando.",
+      "dispositivo": "celular",
+      "pagina": "sobre"
+    },
+    {
+      "arquivo": "shots/lays-art/trabalhos-computador",
+      "alt": "Seção Trabalhos no computador: grade em preto e branco com oito tatuagens, entre leões realistas, flores em fine line e lettering, cada uma com contador de curtidas e comentários.",
+      "dispositivo": "computador",
+      "pagina": "trabalhos"
+    },
+    {
+      "arquivo": "shots/lays-art/trabalhos-celular",
+      "alt": "Seção Trabalhos no celular: grade de duas colunas com tatuagens em preto e branco, como leões realistas, flores em fine line e lettering.",
+      "dispositivo": "celular",
+      "pagina": "trabalhos"
+    }
+  ],
   "autorizado": false,
   "ano": 2026
 }

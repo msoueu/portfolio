@@ -80,6 +80,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# Screenshots dos cases: só entram no git depois da autorização das clientes (E1-01, content/autorizacoes.md).
+# Regere com: npm run shots && npm run shots:otimizar
+/public/shots/
+
 # Material bruto (vídeos e fotos originais ficam só locais; o site usa as versões tratadas em public/)
 /brutos/
 *.mp4
