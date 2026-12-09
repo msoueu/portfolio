@@ -1,0 +1,15 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "portfolio-fiufiu", // nome próprio: um deploy daqui nunca cai em cima de outro site
+	"compatibility_date": "2026-10-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		// auto-referência exigida pelo OpenNext (nome igual ao do worker)
+		{ "binding": "WORKER_SELF_REFERENCE", "service": "portfolio-fiufiu" }
+	]
+}

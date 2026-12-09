@@ -1,0 +1,59 @@
+# Gate base contínuo (docs/GATES.md): roda em todo push e PR.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Guardrails 28 e 29: nada de IA nem segredo versionado
+      - name: Nada de IA ou segredo no git
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)(\.claude|\.impeccable|\.taste-skill|\.cursor|\.windsurf|\.continue|\.codex|\.gemini|\.copilot|ai-notes|prompts)/|(^|/)(CLAUDE(\.local)?|AGENTS|PRODUCT|DESIGN)\.md$|(^|/)\.cursorrules$|(^|/)portfolio-base\.txt$|(^|/)\.env|(^|/)\.dev\.vars' | grep -vE '\.(env|dev\.vars)\.example$' || true)
+          if [ -n "$bad" ]; then echo "::error::Arquivos proibidos no git:"; echo "$bad"; exit 1; fi
+
+      - run: npm ci
+      # --max-warnings 0 + jsx-a11y strict: aviso de acessibilidade também reprova
+      - run: npm run lint
+      # Roda `npm run build` (tipos inclusos) e gera o pacote do Worker que o deploy usa
+      - run: npx opennextjs-cloudflare build
+
+  deploy:
+    # CD desligado até a E5-07: ligue com a variável de repositório CF_DEPLOY=true
+    # e os segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID.
+    needs: validar
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
