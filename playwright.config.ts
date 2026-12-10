@@ -25,5 +25,7 @@ export default defineConfig({
     url: process.env.BASE ?? 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
+    // Os testes cobrem todos os cases, inclusive os que ainda aguardam autorização (guardrail 25)
+    env: { MOSTRAR_RASCUNHOS: '1' },
   },
 });

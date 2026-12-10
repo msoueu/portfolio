@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import { Martian_Mono, Reenie_Beanie, Schibsted_Grotesk } from 'next/font/google';
+import { scriptTema } from '@/components/BotaoTema';
 import './globals.css';
 
+// O <main id="conteudo"> fica no RenderPagina, depois do cabeçalho (o skip link pula a navegação).
 // Direção Talão de Pedido: impresso do talão, numeração e caneta (3 famílias, guardrail 16)
 const impresso = Schibsted_Grotesk({ subsets: ['latin'], weight: ['400', '500', '700'], display: 'swap', variable: '--fonte-impresso' });
 const numeros = Martian_Mono({ subsets: ['latin'], weight: '400', display: 'swap', variable: '--fonte-numeros', preload: false });
@@ -30,8 +32,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="pt-BR" className={`${impresso.variable} ${numeros.variable} ${caneta.variable}`}>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CSP} />
+        <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
       </head>
-      <body className="bg-fundo font-impresso text-corpo text-texto antialiased">
+      <body id="topo" className="bg-fundo font-impresso text-corpo text-texto antialiased">
         {/* Guardrail 3: primeiro Tab da página pula a navegação (padrão da confeitaria) */}
         <a
           href="#conteudo"
@@ -39,9 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Pular para o conteúdo
         </a>
-        <main id="conteudo" tabIndex={-1}>
-          {children}
-        </main>
+        {children}
       </body>
     </html>
   );

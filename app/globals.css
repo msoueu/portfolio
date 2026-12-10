@@ -95,6 +95,8 @@
     outline-offset: 3px;
   }
   :focus:not(:focus-visible) { outline: none; }
+  /* Sem atraso de toque duplo nos controles */
+  a, button, summary { touch-action: manipulation; }
   /* O main só recebe foco pelo skip link; anel nele seria a página inteira contornada */
   main:focus { outline: none; }
 }
