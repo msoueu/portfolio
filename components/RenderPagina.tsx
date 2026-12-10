@@ -9,6 +9,7 @@ import { botaoPrimario, botaoSecundario, folha, link, miolo } from './estilos';
 import { Monograma } from './Monograma';
 import { Movimento } from './Movimento';
 import { Picote } from './Picote';
+import { Pilha3D } from './Pilha3D';
 import { Rodape } from './Rodape';
 import { Tela } from './Tela';
 import { Via } from './Via';
@@ -79,6 +80,7 @@ function HeroTalao({ hero }: { hero: Hero }) {
 
         {/* Pilha de vias já entregues atrás da folha: só decoração, os cases estão na seção Pedidos */}
         <div aria-hidden="true" className="relative hidden h-[26rem] lg:block">
+          <Pilha3D cores={pilha}>
           {pilha.map((c, i) => (
             <div
               key={i}
@@ -98,6 +100,7 @@ function HeroTalao({ hero }: { hero: Hero }) {
               <p className="absolute right-4 bottom-5 -rotate-6 rounded-carimbo border-2 border-destaque px-2 font-numeros text-pequeno text-destaque">ENTREGUE</p>
             </div>
           ))}
+          </Pilha3D>
         </div>
       </div>
 

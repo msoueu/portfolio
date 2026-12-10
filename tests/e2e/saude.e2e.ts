@@ -3,13 +3,15 @@ import { readdirSync } from 'node:fs';
 
 // Saúde de cada página: nenhum erro de console, erro de página, requisição do próprio site com falha ou violação de CSP.
 // BASE pode ter caminho (ex.: http://localhost:3000/portfolio), como no GitHub Pages.
+// Mensagem do driver de GPU do Chromium sem placa de vídeo (SwiftShader no headless/CI), não é erro do site
+const ruidoDoAmbiente = (texto: string) => /^\[\.WebGL-[0-9a-fx]+\]GL Driver Message/.test(texto);
 const base = (process.env.BASE ?? 'http://localhost:3000').replace(/\/$/, '');
 const rotas = ['/', ...readdirSync('content/projects').filter((f) => f.endsWith('.json')).map((f) => `/projetos/${f.replace('.json', '')}/`)];
 
 for (const rota of rotas) {
   test(`saúde de ${rota}`, async ({ page }) => {
     const problemas: string[] = [];
-    page.on('console', (m) => (m.type() === 'error' || m.type() === 'warning') && problemas.push(`console ${m.type()}: ${m.text()}`));
+    page.on('console', (m) => (m.type() === 'error' || m.type() === 'warning') && !ruidoDoAmbiente(m.text()) && problemas.push(`console ${m.type()}: ${m.text()}`));
     page.on('pageerror', (e) => problemas.push(`erro de página: ${e.message}`));
     page.on('response', (r) => r.url().startsWith(new URL(base).origin) && r.status() >= 400 && problemas.push(`${r.status()} ${r.url()}`));
     page.on('requestfailed', (r) => r.url().startsWith(new URL(base).origin) && problemas.push(`falhou ${r.url()}: ${r.failure()?.errorText}`));
