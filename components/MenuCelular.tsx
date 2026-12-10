@@ -29,7 +29,7 @@ export function MenuCelular({ nav, whatsapp }: { nav: Link[]; whatsapp: Link }) 
   };
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         ref={botao}
         type="button"

@@ -29,7 +29,7 @@ test('primeiro Tab foca o link de pular para o conteúdo e ele leva ao main', as
 });
 
 test('menu do celular abre, Esc fecha e o foco volta ao botão', async ({ page }, info) => {
-  test.skip(info.project.name !== 'celular', 'o menu só existe no celular');
+  test.skip(info.project.name !== 'celular', 'o menu só existe abaixo de 1024 px');
   await page.goto('/');
   const botao = page.getByRole('button', { name: 'Menu' });
   await botao.click();

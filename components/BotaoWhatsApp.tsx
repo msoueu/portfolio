@@ -17,7 +17,7 @@ export function BotaoWhatsApp({ link }: { link: Link }) {
   }, []);
 
   return (
-    <div hidden={!visivel} className="md:hidden">
+    <div hidden={!visivel} className="lg:hidden">
       <Acao
         link={link}
         className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 inline-flex min-h-alvo items-center rounded-padrao bg-primaria px-5 font-medium text-sobre-primaria shadow-[0_2px_0_var(--color-texto)] hover:bg-primaria-hover active:bg-primaria-ativa"

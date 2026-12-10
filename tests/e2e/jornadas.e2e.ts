@@ -124,17 +124,48 @@ test.describe('d) checagens gerais', () => {
   test('sem rolagem horizontal de 320 a 1920 px, inclusive no zoom de 200%', async ({ page }, info) => {
     test.skip(!!info.project.use.isMobile, 'larguras testadas uma vez');
     const larguras = [320, 390, 640, 768, 1024, 1440, 1920]; // 640 = 1280 px com zoom de 200%
-    const sobra: Record<number, number> = {};
+    const sobra: Record<string, number> = {};
+    const culpados: string[] = [];
     for (const w of larguras) {
+      await page.setViewportSize({ width: w, height: 900 });
+      for (const r of ['/', '/projetos/heloisa-maximo/', '/projetos/bruna-confeitaria/']) {
+        await page.goto(r);
+        const { d, quem } = await page.evaluate(() => {
+          const largura = document.documentElement.clientWidth;
+          const quem = [...document.querySelectorAll<HTMLElement>('body *')]
+            .filter((el) => el.getBoundingClientRect().right > largura + 1 && getComputedStyle(el).position !== 'fixed')
+            .slice(0, 3)
+            .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 40)} → ${Math.round(el.getBoundingClientRect().right)}px`);
+          return { d: document.documentElement.scrollWidth - largura, quem };
+        });
+        sobra[`${w} ${r}`] = d;
+        if (d > 0) culpados.push(`${w}px ${r}: ${quem.join(' | ')}`);
+      }
+    }
+    registrar('d-larguras', { sobra, culpados });
+    expect(culpados).toEqual([]);
+  });
+
+  test('sem rolagem horizontal mesmo antes das fontes carregarem (fontes de reserva largas)', async ({ page }, info) => {
+    test.skip(!!info.project.use.isMobile, 'larguras testadas uma vez');
+    await page.route(/\.woff2$/, (r) => r.abort());
+    await page.addInitScript(() =>
+      document.addEventListener('DOMContentLoaded', () => {
+        const s = document.createElement('style');
+        s.textContent = ':root{--fonte-numeros:"Courier New",monospace;--fonte-caneta:"Comic Sans MS",cursive;--fonte-impresso:Verdana,sans-serif}';
+        document.head.append(s);
+      }),
+    );
+    const culpados: string[] = [];
+    for (const w of [320, 768, 1024]) {
       await page.setViewportSize({ width: w, height: 900 });
       for (const r of ['/', '/projetos/heloisa-maximo/']) {
         await page.goto(r);
         const d = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-        sobra[w] = Math.max(sobra[w] ?? 0, d);
+        if (d > 0) culpados.push(`${w}px ${r}: ${d}px`);
       }
     }
-    registrar('d-larguras', sobra);
-    expect(Object.values(sobra).every((d) => d <= 0)).toBe(true);
+    expect(culpados).toEqual([]);
   });
 
   test('com movimento reduzido nada fica escondido nem se move', async ({ page }) => {

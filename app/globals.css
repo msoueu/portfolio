@@ -161,6 +161,8 @@
     outline-offset: 3px;
   }
   :focus:not(:focus-visible) { outline: none; }
+  /* URLs e palavras longas quebram antes de alargar a página (com fonte de reserva larga, antes da fonte carregar) */
+  h1, h2, h3, p, li, dd, dt, a { overflow-wrap: anywhere; }
   /* Sem atraso de toque duplo nos controles */
   a, button, summary { touch-action: manipulation; }
   /* O main só recebe foco pelo skip link; anel nele seria a página inteira contornada */
