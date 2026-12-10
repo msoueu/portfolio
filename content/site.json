@@ -7,6 +7,10 @@
       "ancora": "pedidos"
     },
     {
+      "rotulo": "Sobre",
+      "ancora": "quem-faz"
+    },
+    {
       "rotulo": "Serviços",
       "ancora": "servicos"
     },
@@ -21,7 +25,14 @@
     "linhaCaneta": "seu negócio aqui",
     "ctaPrimario": "Fazer um pedido",
     "ctaSecundario": "Ver pedidos entregues",
-    "mensagemWhatsapp": "Oi, Emy! Vi seu portfólio e quero fazer um pedido de site."
+    "mensagemWhatsapp": "Oi, Emy! Vi seu portfólio e quero fazer um pedido de site.",
+    "faixa": [
+      "3 sites no ar para clientes reais",
+      "WCAG 2.2 AA em todos",
+      "7:1 de contraste no texto",
+      "do Figma ao deploy"
+    ],
+    "marca": "Emylaine Felix · Desenvolvedora front-end"
   },
   "pedidos": {
     "titulo": "Pedidos entregues",
@@ -93,7 +104,7 @@
     ]
   },
   "rodape": {
-    "contraste": "Contraste medido: texto 15,16:1 no tema claro e 15,90:1 no escuro; botão 7,91:1 e 7,88:1.",
+    "contraste": "Contraste medido: texto 12,96:1 no tema claro e 15,42:1 no escuro; botão 9,35:1 e 9,73:1.",
     "voltarTopo": "Voltar ao topo"
   },
   "casePage": {
@@ -107,5 +118,19 @@
     "ctaPrimario": "Fazer um pedido parecido",
     "mensagemWhatsapp": "Oi, Emy! Vi o case {titulo} no seu portfólio e quero algo parecido.",
     "rascunho": "rascunho"
+  },
+  "quemFaz": {
+    "titulo": "Quem faz os pedidos",
+    "curriculo": "Baixar currículo (PDF, {tamanho})",
+    "idiomas": "Idiomas",
+    "jeito": "Jeito de trabalhar"
+  },
+  "habilidades": {
+    "titulo": "Itens do pedido",
+    "intro": "O que entra num site feito por mim, separado como numa nota."
+  },
+  "historico": {
+    "titulo": "Histórico de pedidos",
+    "intro": "Antes do código veio o atendimento: é dele que vem o olhar de quem usa."
   }
 }

@@ -19,7 +19,8 @@
     "Abertura animada com galhos vermelhos e flor girando",
     "Layout enviado pela própria cliente, com o tubarão em pontilhismo tirado da logo dela",
     "Cabeçalhos de segurança: CSP, HSTS, X-Frame-Options, Referrer-Policy e Permissions-Policy",
-    "Reaproveita o esqueleto da confeitaria sem alterar o site original"
+    "Reaproveita o esqueleto da confeitaria sem alterar o site original",
+    "Seções rotuladas, texto alternativo descritivo nas fotos e skip link"
   ],
   "acessibilidade": [
     "Skip link \"Pular para o conteúdo\"",

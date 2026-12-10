@@ -1,0 +1,30 @@
+{
+  "nome": "Emylaine Santos Felix",
+  "titulo": "Desenvolvedora Front-end",
+  "especialidades": ["React, Next.js e TypeScript", "UI/UX e Acessibilidade (WCAG)", "Tailwind CSS", "Three.js e GSAP"],
+  "local": "Socorro, SE, Brasil",
+  "resumo": [
+    "Desenvolvedora front-end formada em Análise e Desenvolvimento de Sistemas, com foco em UI/UX e acessibilidade. Desenvolvo interfaces web e mobile com React, Next.js, TypeScript e Tailwind CSS, do protótipo no Figma ao deploy.",
+    "Tenho três sites em produção para clientes reais (advocacia criminal, confeitaria e estúdio de tatuagem), com pedidos online, pagamento por Pix e cartão, painel administrativo, app Android, animações com GSAP e cenas 3D com Three.js, seguindo as diretrizes WCAG 2.2 AA.",
+    "Três anos de suporte técnico e atendimento ao cliente me ensinaram a enxergar a interface pelos olhos de quem usa e a investigar problemas com método."
+  ],
+  "habilidades": [
+    { "grupo": "Front-end", "itens": ["React", "Next.js (App Router)", "TypeScript", "JavaScript (ES6+)", "HTML5 semântico", "CSS3", "Tailwind CSS", "React Hooks", "Vite"] },
+    { "grupo": "UI/UX e Design", "itens": ["Figma", "Prototipação", "Design responsivo (mobile first)", "Design System e Design Tokens", "Tema claro e escuro", "Tipografia"] },
+    { "grupo": "Acessibilidade", "itens": ["WCAG 2.2 AA", "ARIA", "Navegação por teclado", "Leitores de tela", "Contraste de cores", "Foco visível", "prefers-reduced-motion"] },
+    { "grupo": "Animação e 3D", "itens": ["GSAP e ScrollTrigger", "Three.js", "React Three Fiber", "drei"] },
+    { "grupo": "Mobile", "itens": ["React Native", "Expo", "Notificações push"] },
+    { "grupo": "Back-end e integrações", "itens": ["Supabase (Auth)", "Cloudflare Workers", "Cloudflare D1 (SQL)", "Cloudflare KV", "APIs REST", "InfinitePay (Pix e cartão)", "Leaflet", "Python"] },
+    { "grupo": "Testes e qualidade", "itens": ["Playwright (E2E)", "Vitest", "ESLint", "Testes de acessibilidade"] },
+    { "grupo": "Arquitetura", "itens": ["Padrão Builder", "Componentização", "Conteúdo em JSON", "ADRs", "Cabeçalhos de segurança (CSP, HSTS)"] },
+    { "grupo": "Ferramentas e deploy", "itens": ["Git", "GitHub", "GitHub Pages", "Vercel", "Cloudflare", "VS Code", "Desenvolvimento assistido por IA"] }
+  ],
+  "historico": [
+    { "periodo": "2021 – 2024", "titulo": "Atendimento ao Cliente e Suporte Técnico", "onde": "Alma Viva do Brasil", "situacao": "concluído", "itens": ["Suporte técnico remoto: diagnóstico e solução de problemas de configuração, com raciocínio parecido com a investigação de bugs.", "Atendimento de reclamações, ouvindo as dores dos clientes e propondo soluções.", "Gestão de chamados dentro do prazo e documentação organizada do histórico de atendimentos."] },
+    { "periodo": "2023 – 2025", "titulo": "Tecnólogo em Análise e Desenvolvimento de Sistemas", "onde": "Faculdade Estácio de Sá", "situacao": "concluído", "itens": [] },
+    { "periodo": "2026 – atual", "titulo": "Desenvolvedora Front-end Freelancer", "onde": "Autônoma, Socorro/SE", "situacao": "em andamento", "itens": ["Três sites sob medida para pequenos negócios, do levantamento de requisitos e protótipo no Figma ao deploy.", "Responsável de ponta a ponta por design, front-end, back-end, integração de pagamento e publicação em Vercel e Cloudflare.", "WCAG 2.2 AA em todos os projetos: contraste verificado, navegação por teclado, foco visível, skip link, alvos de toque de 44 px e movimento reduzido.", "Base reutilizável criada a partir do site da confeitaria e reaproveitada no estúdio de tatuagem, sem alterar o projeto original."] },
+    { "periodo": "em andamento", "titulo": "Matemática Computacional e Geometria Espacial", "onde": "Universidade Federal de Sergipe (UFS)", "situacao": "1º período", "itens": [] }
+  ],
+  "idiomas": ["Português: nativo", "Inglês: básico"],
+  "comportamentais": ["Comunicação clara", "Atenção a detalhes", "Resolução de problemas", "Aprendizado rápido", "Trabalho em equipe", "Autonomia"]
+}

@@ -36,11 +36,14 @@ export class PageBuilder {
     if (!this.hero.titulo.trim()) throw new Error('O h1 está vazio');
 
     let anterior = 1;
+    let tomAnterior = '';
     const ids = new Set<string>();
     for (const s of this.secoes) {
       if (!s.titulo.trim()) throw new Error(`Seção ${s.id}: heading vazio`);
       if (s.nivel > anterior + 1) throw new Error(`Seção ${s.id}: h${s.nivel} depois de h${anterior} pula um nível`);
       if (ids.has(s.id)) throw new Error(`Seção ${s.id}: id repetido`);
+      if (s.tom === tomAnterior) throw new Error(`Seção ${s.id}: mesma cor (${s.tom}) da seção anterior; as bandas alternam (ADR 009)`);
+      tomAnterior = s.tom;
       ids.add(s.id);
       anterior = s.nivel;
     }

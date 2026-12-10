@@ -15,10 +15,11 @@
     "Vercel"
   ],
   "destaques": [
-    "Estátua da Justiça em 3D sobre uma base que gira, carregada sob demanda",
+    "Estátua da Justiça em 3D sobre uma base que gira, carregada sob demanda, com a câmera guiada pela rolagem",
     "Tema claro e escuro com a identidade bordô e dourado",
-    "Painel de edição com login, para a advogada atualizar o conteúdo",
-    "Conteúdo dentro das regras de publicidade da OAB: sem promessa de resultado nem captação"
+    "Conteúdo dentro das regras de publicidade da OAB: sem promessa de resultado nem captação",
+    "Chat guiado com perguntas rápidas que organiza o caso do cliente antes de abrir o WhatsApp",
+    "Painel com login (Supabase) para a advogada editar os textos sem mexer no código"
   ],
   "acessibilidade": [
     "Meta WCAG 2.2 AA com contraste de 7:1 no texto corrido",

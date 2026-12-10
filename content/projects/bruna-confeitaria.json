@@ -15,7 +15,9 @@
     "Cloudflare D1",
     "Leaflet",
     "Vitest",
-    "Playwright"
+    "Playwright",
+    "React Native (Expo)",
+    "InfinitePay"
   ],
   "destaques": [
     "Cardápio com sacola e pedido montado direto no WhatsApp da loja",
@@ -23,7 +25,9 @@
     "Painel /admin para a loja operar pelo celular",
     "Mapa de entrega por bairro com Leaflet",
     "Design system com regras nomeadas (Rosé Por Tamanho, Todo Bloco Pede, Sombra de Chocolate)",
-    "Movimento com GSAP na rolagem nativa, sem scroll hijacking (Quadro Leve Rule)"
+    "Movimento com GSAP na rolagem nativa, sem scroll hijacking (Quadro Leve Rule)",
+    "App Android em React Native (Expo) para a dona aceitar pedidos, acompanhar a produção do dia e editar preços, estoque, cupons e horários, com notificação push a cada pedido",
+    "Fluxo de checkout coberto por testes end-to-end com Playwright e testes unitários com Vitest"
   ],
   "acessibilidade": [
     "WCAG 2.2 AA com contraste verificado (rosé claro com texto branco foi descartado por não passar)",

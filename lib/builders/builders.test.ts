@@ -15,7 +15,9 @@ const card = () =>
 const cabecalho: Cabecalho = { nome: 'Emy', inicio: '/', nav: [{ rotulo: 'Pedidos', href: '#pedidos' }], whatsapp: { rotulo: 'WhatsApp', href: 'https://wa.me/1', externo: true } };
 const rodape: Rodape = { nome: 'Emy', canais: [{ rotulo: 'E-mail', href: 'mailto:a@b.c' }], contraste: 'x', voltarTopo: 'Topo' };
 const pagina = () => new PageBuilder().withHeader(cabecalho).withFooter(rodape).withHero({ nivel: 1, titulo: 'Título', subtitulo: 's', ctaPrimario: cabecalho.whatsapp });
-const secao = (id: string, nivel: 2 | 3) => ({ id, titulo: id, nivel, conteudo: { tipo: 'texto' as const, paragrafos: ['p'] } });
+const tons = ['bege', 'rosa', 'marrom', 'roxa'] as const;
+let proximoTom = 0;
+const secao = (id: string, nivel: 2 | 3, tom: (typeof tons)[number] = tons[proximoTom++ % tons.length]) => ({ id, titulo: id, nivel, tom, conteudo: { tipo: 'texto' as const, paragrafos: ['p'] } });
 
 describe('ProjectCardBuilder', () => {
   it('numera o pedido com 4 dígitos e usa transição none por padrão (guardrail 15)', () => {
@@ -54,16 +56,22 @@ describe('PageBuilder', () => {
     expect(() => new PageBuilder().withHeader(cabecalho).withFooter(rodape).build()).toThrow(/hero/);
   });
 
+  it('recusa duas seções vizinhas da mesma cor (ADR 009)', () => {
+    expect(() => pagina().withSection(secao('a', 2, 'rosa')).withSection(secao('b', 2, 'rosa')).build()).toThrow(/mesma cor/);
+    expect(() => pagina().withSection(secao('a', 2, 'rosa')).withSection(secao('b', 2, 'roxa')).withSection(secao('c', 2, 'rosa')).build()).not.toThrow();
+  });
+
   it('recusa link sem rótulo', () => {
     expect(() => pagina().withHero({ nivel: 1, titulo: 't', subtitulo: 's', ctaPrimario: { rotulo: '', href: '/' } }).build()).toThrow(/rótulo/);
   });
 });
 
 describe('PortfolioDirector', () => {
-  it('a home tem um h1, as quatro seções e um card por case', () => {
+  it('a home tem um h1, as sete seções nas quatro cores e um card por case', () => {
     const d = new PortfolioDirector({ rascunhos: true, existe: () => false });
     const home = d.home();
-    expect(home.secoes.map((s) => s.id)).toEqual(['pedidos', 'servicos', 'como-funciona', 'contato']);
+    expect(home.secoes.map((s) => s.id)).toEqual(['pedidos', 'quem-faz', 'habilidades', 'historico', 'servicos', 'como-funciona', 'contato']);
+    expect(new Set(home.secoes.map((s) => s.tom))).toEqual(new Set(['bege', 'rosa', 'marrom', 'roxa']));
     const pedidos = home.secoes[0].conteudo;
     expect(pedidos.tipo === 'vias' && pedidos.vias.map((v) => v.slug)).toEqual(lerProjetos().map((p) => p.slug));
   });
@@ -74,6 +82,12 @@ describe('PortfolioDirector', () => {
     const pedidos = d.home().secoes[0].conteudo;
     expect(pedidos.tipo === 'vias' && pedidos.vias).toEqual([]);
     expect(() => d.casePage('lays-art')).toThrow(/autorizado/);
+  });
+
+  it('o link do currículo diz o tamanho do PDF e some se o arquivo não existir', () => {
+    const quem = (c: string | null) => new PortfolioDirector({ rascunhos: true, curriculo: c }).home().secoes[1].conteudo;
+    expect(quem('118 kB')).toMatchObject({ curriculo: { rotulo: 'Baixar currículo (PDF, 118 kB)' } });
+    expect(quem(null)).toMatchObject({ curriculo: undefined });
   });
 
   it('screenshot que não existe no disco cai fora do card (CI sem public/shots)', () => {

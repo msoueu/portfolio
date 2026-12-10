@@ -3,6 +3,9 @@ import type { Screenshot } from '@/lib/tipos';
 
 export type Transicao = 'none' | 'fade';
 
+/** Cor da banda da seção (ADR 009): vizinhas nunca repetem a cor. */
+export type Tom = 'bege' | 'rosa' | 'marrom' | 'roxa';
+
 export interface Link {
   rotulo: string;
   href: string;
@@ -46,6 +49,12 @@ export interface Hero {
   fonte?: string;
   cores?: Via['cores'];
   rascunho?: boolean;
+  /** Linha curta acima do h1 (quem assina o talão) */
+  marca?: string;
+  /** Fatos curtos na faixa do hero; nunca número inventado */
+  faixa?: string[];
+  /** Vias empilhadas atrás da folha em branco (decorativas: os cases aparecem de novo na seção Pedidos) */
+  pilha?: Via['cores'][];
 }
 
 export type Conteudo =
@@ -55,12 +64,16 @@ export type Conteudo =
   | { tipo: 'texto'; paragrafos: string[] }
   | { tipo: 'itens'; itens: string[] }
   | { tipo: 'telas'; screenshots: Screenshot[] }
-  | { tipo: 'acao'; links: Link[] };
+  | { tipo: 'acao'; links: Link[] }
+  | { tipo: 'quem-faz'; nome: string; titulo: string; local: string; paragrafos: string[]; especialidades: string[]; idiomas: { titulo: string; itens: string[] }; jeito: { titulo: string; itens: string[] }; curriculo?: Link }
+  | { tipo: 'habilidades'; intro: string; grupos: { grupo: string; itens: string[] }[] }
+  | { tipo: 'historico'; intro: string; itens: { periodo: string; titulo: string; onde: string; situacao: string; itens: string[] }[] };
 
 export interface Secao {
   id: string;
   titulo: string;
   nivel: 2 | 3;
+  tom: Tom;
   conteudo: Conteudo;
 }
 
