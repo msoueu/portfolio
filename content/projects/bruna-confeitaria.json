@@ -84,6 +84,11 @@
       "hex": "#efc4bb"
     }
   ],
+  "tema": {
+    "fundo": "#fbf5ef",
+    "texto": "#3a1d14",
+    "destaque": "#9a4648"
+  },
   "links": {
     "site": "https://www.confeitariadabruna.workers.dev"
   },

@@ -59,6 +59,11 @@
       "hex": "#0a0909"
     }
   ],
+  "tema": {
+    "fundo": "#3e282c",
+    "texto": "#f5f0eb",
+    "destaque": "#c9b99a"
+  },
   "links": {
     "site": "https://advheloisamaximo.vercel.app",
     "repo": "https://github.com/msoueu/site-heloisa-maximo"

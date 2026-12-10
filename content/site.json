@@ -1,0 +1,69 @@
+{
+  "nome": "Emylaine Felix",
+  "descricao": "Sites sob medida com foco em UI/UX.",
+  "nav": [
+    { "rotulo": "Pedidos", "ancora": "pedidos" },
+    { "rotulo": "Serviços", "ancora": "servicos" },
+    { "rotulo": "Contato", "ancora": "contato" }
+  ],
+  "hero": {
+    "titulo": "Sites sob medida para pequenos negócios",
+    "subtitulo": "Cada site é feito do zero para o seu negócio e o seu público, com acessibilidade de verdade: dá para usar no celular, no teclado e com leitor de tela.",
+    "linhaCaneta": "seu negócio aqui",
+    "ctaPrimario": "Fazer um pedido",
+    "ctaSecundario": "Ver pedidos entregues",
+    "mensagemWhatsapp": "Oi, Emy! Vi seu portfólio e quero fazer um pedido de site."
+  },
+  "pedidos": {
+    "titulo": "Pedidos entregues",
+    "intro": "Sites no ar, feitos para clientes reais. Cada um tem a cara do negócio dele.",
+    "vazio": "Primeiros pedidos chegando",
+    "vazioTexto": "Os cases entram aqui assim que cada cliente autorizar a publicação.",
+    "cta": "Ver o pedido"
+  },
+  "servicos": {
+    "titulo": "Serviços",
+    "intro": "O valor de cada pedido é a combinar, depois de uma conversa sobre o que o seu negócio precisa.",
+    "itens": [
+      { "nome": "Site institucional", "texto": "A cara do seu negócio na internet, com o contato sempre a um toque." },
+      { "nome": "Cardápio e pedido pelo WhatsApp", "texto": "O cliente monta o pedido no site e ele chega pronto no seu WhatsApp." },
+      { "nome": "Vitrine e portfólio", "texto": "Seus trabalhos organizados para quem quer ver antes de pedir orçamento." },
+      { "nome": "Acessibilidade e manutenção", "texto": "Revisão de um site que já existe, para que todo mundo consiga usar, e cuidado depois que ele está no ar." }
+    ],
+    "valor": "valor a combinar"
+  },
+  "passos": {
+    "titulo": "Como funciona",
+    "itens": [
+      { "nome": "Conversa", "texto": "Você conta pelo WhatsApp ou e-mail o que o seu negócio faz e para quem." },
+      { "nome": "Proposta", "texto": "Eu mando o que entra no site, o prazo e o valor, antes de começar." },
+      { "nome": "Entrega", "texto": "O site vai ao ar, e você recebe tudo para cuidar dele." }
+    ]
+  },
+  "contato": {
+    "titulo": "Contato",
+    "intro": "Escolha o canal que for mais fácil para você.",
+    "canais": [
+      { "rotulo": "WhatsApp", "valor": "+55 79 8132-1949", "tipo": "whatsapp" },
+      { "rotulo": "E-mail", "valor": "emylainefelixdev@gmail.com", "href": "mailto:emylainefelixdev@gmail.com" },
+      { "rotulo": "GitHub", "valor": "github.com/msoueu", "href": "https://github.com/msoueu" },
+      { "rotulo": "LinkedIn", "valor": "linkedin.com/in/emylaine-felix-dev", "href": "https://www.linkedin.com/in/emylaine-felix-dev/" }
+    ]
+  },
+  "rodape": {
+    "contraste": "Contraste medido: texto 15,16:1 no tema claro e 15,90:1 no escuro; botão 7,91:1 e 7,88:1.",
+    "voltarTopo": "Voltar ao topo"
+  },
+  "casePage": {
+    "problema": "O pedido",
+    "solucao": "O que foi entregue",
+    "destaques": "Destaques",
+    "acessibilidade": "Acessibilidade",
+    "telas": "Telas",
+    "stack": "Stack",
+    "verSite": "Ver o site no ar",
+    "ctaPrimario": "Fazer um pedido parecido",
+    "mensagemWhatsapp": "Oi, Emy! Vi o case {titulo} no seu portfólio e quero algo parecido.",
+    "rascunho": "rascunho"
+  }
+}

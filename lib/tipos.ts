@@ -23,6 +23,8 @@ export interface Projeto {
   acessibilidade: string[];
   fontes: { familia: string; papel: string }[];
   cores: { nome: string; hex: string }[];
+  /** Cores do card e da página do case; texto/fundo ≥ 7:1 e destaque/fundo ≥ 4,5:1 (teste das fichas) */
+  tema: { fundo: string; texto: string; destaque: string };
   links: { site?: string; repo?: string };
   screenshots: Screenshot[];
   /** Fica false até a cliente autorizar (content/autorizacoes.md); false = case fora do site */

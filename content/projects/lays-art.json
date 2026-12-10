@@ -64,6 +64,11 @@
       "hex": "#4a4744"
     }
   ],
+  "tema": {
+    "fundo": "#dfd9d5",
+    "texto": "#151414",
+    "destaque": "#9e1c1f"
+  },
   "links": {
     "site": "https://laysart-ttt.laysart-ttt.workers.dev"
   },
