@@ -16,3 +16,21 @@ Carrosséis e transições em three.js (R3F + drei) só entram na Etapa 6, se ap
 
 - Todo efeito tem fallback em CSS e respeita `prefers-reduced-motion`.
 - Nenhum efeito pode baixar a nota do Lighthouse abaixo de 90.
+
+## Regra de carregamento (atualização de 2026-12-10)
+
+Depois do estudo das referências (`ai-notes/referencias-README.md`), fica decidido **como** um efeito 3D carrega, se
+ele for aprovado na Etapa 6. Nada de 3D é implementado agora.
+
+1. **Só no computador:** carrega apenas com `matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)')`.
+   Celular e tablet ficam com a versão estática.
+2. **Nunca com movimento reduzido:** com `prefers-reduced-motion: reduce` o pacote nem é baixado.
+3. **Reserva estática sempre:** a primeira pintura mostra uma imagem ou SVG parado no mesmo espaço (sem salto de
+   layout); a cena 3D só substitui a reserva depois de carregar, e um limite de erro volta para ela se o WebGL falhar.
+4. **Pacote do npm, sob demanda:** `three` (e R3F/drei, se usados) pelo `npm`, com `import()` dinâmico depois que a
+   página fica ociosa. **Sem CDN**: o pacote sai do mesmo domínio, o que mantém a CSP e não depende de terceiro.
+5. **Contraste intocado:** a cena nunca fica atrás de texto. Texto sobre ela mantém 7:1 e 4,5:1 medidos contra o pior
+   quadro da cena; na dúvida, a cena fica ao lado do texto, nunca embaixo.
+6. **Nenhuma informação só na cena** (guardrail 9) e **nada que pisque** mais de 3 vezes por segundo.
+7. **Orçamento:** a cena não pode baixar o Lighthouse do celular (que nem a carrega) e o do computador fica ≥ 90 em
+   desempenho; o pacote 3D carregado depois da interação não entra no LCP.
