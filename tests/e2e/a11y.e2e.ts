@@ -8,7 +8,8 @@ const rotas = ['/', ...readdirSync('content/projects').filter((f) => f.endsWith(
 for (const rota of rotas) {
   for (const tema of ['light', 'dark'] as const) {
     test(`axe sem violações em ${rota} (${tema})`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme: tema });
+      // Estado final: o axe mediria o contraste no meio da animação de entrada
+      await page.emulateMedia({ colorScheme: tema, reducedMotion: 'reduce' });
       await page.goto(rota);
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
       expect(violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target}`)).toEqual([]);

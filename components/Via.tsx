@@ -9,7 +9,7 @@ import { Tela } from './Tela';
 export function Via({ via }: { via: ViaDados }) {
   const tela = via.screenshots.find((s) => s.dispositivo === 'computador') ?? via.screenshots[0];
   return (
-    <article aria-labelledby={`via-${via.slug}`} className={`${folha} flex flex-col overflow-hidden`}>
+    <article aria-labelledby={`via-${via.slug}`} className={`${folha} via-levanta flex flex-col overflow-hidden`}>
       <header className="flex items-start justify-between gap-3 px-5 pt-5 pb-4" style={{ background: via.cores.fundo, color: via.cores.texto }}>
         <div className="min-w-0">
           <p className="font-numeros text-pequeno">{via.numero}</p>
@@ -38,9 +38,11 @@ export function Via({ via }: { via: ViaDados }) {
       <footer className="mt-auto flex items-center justify-between gap-3 px-5 pb-5">
         <Acao link={via.cta} className={`${link} inline-flex min-h-alvo items-center font-medium`}>
           {via.cta.rotulo}
-          <span className="sr-only">: {via.titulo}</span>
+          <span className="sr-only"> de {via.titulo}</span>
         </Acao>
-        <Carimbo texto="Entregue" ano={via.ano} />
+        <span data-carimbo className="inline-block">
+          <Carimbo texto="Entregue" ano={via.ano} />
+        </span>
       </footer>
     </article>
   );

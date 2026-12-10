@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
 /* Direção Talão de Pedido (E2-09). Contrastes calculados em brutos/direcoes.json (fora do git).
-   Duas Tintas: só a tinta do carbono e o carimbo; outra cor só vem de um case, dentro do card dele.
+   Quatro Cores Intercaladas: bege, rosa, marrom e roxo; as seções alternam as bandas e nunca repetem a vizinha.
+   Fora delas, outra cor só vem de um case, dentro do card dele.
    Carimbo Não É Botão: destaque marca estado (entregue, novo, erro), nunca ação; ação é a primária.
    Caneta Só Preenche: --font-caneta só em palavras curtas, nunca em parágrafo nem abaixo de 3rem (a Reenie Beanie tem olho pequeno).
    Fonte do Case Fica no Case: na home o nome do case é wordmark SVG; a fonte dele só carrega na página dele. */
 @theme {
-  /* Tema claro (padrão). Texto/fundo 15,16:1; botão 7,91:1; hover 10,35:1; ativa 12,66:1 */
-  --color-fundo: #faf9f5;
-  --color-superficie: #fde9ee;
-  --color-texto: #14213d;
-  --color-texto-suave: #3e4a66;
-  --color-primaria: #1f3fbf;
-  --color-primaria-hover: #17309a;
-  --color-primaria-ativa: #122678;
-  --color-sobre-primaria: #faf9f5;
-  --color-destaque: #c8102e;
-  --color-borda: #6b7794;
-  --color-foco: #1f3fbf;
+  /* Tema claro (padrão): bege, rosa, marrom e roxo. Texto/fundo 12,96:1; botão 9,35:1; hover 11,41:1; ativa 13,41:1 */
+  --color-fundo: #f6eee4;
+  --color-superficie: #fbe4ea;
+  --color-texto: #3a2117;
+  --color-texto-suave: #674536;
+  --color-primaria: #5a2a82;
+  --color-primaria-hover: #4a1f6e;
+  --color-primaria-ativa: #3b175a;
+  --color-sobre-primaria: #fbf6ef;
+  --color-destaque: #a3214f;
+  --color-borda: #8a6a5c;
+  --color-foco: #5a2a82;
 
   --radius-padrao: 2px;
   --radius-carimbo: 4px;
@@ -46,7 +47,7 @@
   --font-caneta: var(--fonte-caneta), cursive;
 }
 
-/* Tema escuro: o próprio papel carbono. Texto/fundo 15,90:1; botão 7,88:1; hover 9,49:1; ativa 11,23:1 */
+/* Tema escuro: roxo-noite com tinta bege e rosa. Texto/fundo 15,42:1; botão 9,73:1; hover 11,67:1; ativa 13,34:1 */
 @layer base {
   :root {
     color-scheme: light dark;
@@ -61,31 +62,78 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) {
-    --color-fundo: #0e1530;
-    --color-superficie: #18214a;
-    --color-texto: #f3f1ea;
-    --color-texto-suave: #c3c8d9;
-    --color-primaria: #8fa8ff;
-    --color-primaria-hover: #a6baff;
-    --color-primaria-ativa: #bccbff;
-    --color-sobre-primaria: #0e1530;
-    --color-destaque: #ff7a8a;
-    --color-borda: #7d88b0;
-    --color-foco: #b9c8ff;
+    --color-fundo: #1d1220;
+    --color-superficie: #2c1c31;
+    --color-texto: #f6ebe0;
+    --color-texto-suave: #d9c6bb;
+    --color-primaria: #f3a9c4;
+    --color-primaria-hover: #f7c1d4;
+    --color-primaria-ativa: #fad3e1;
+    --color-sobre-primaria: #1d1220;
+    --color-destaque: #f3a9c4;
+    --color-borda: #9c8494;
+    --color-foco: #d4b4ff;
   }
 }
 :root[data-tema="escuro"] {
-  --color-fundo: #0e1530;
-  --color-superficie: #18214a;
-  --color-texto: #f3f1ea;
-  --color-texto-suave: #c3c8d9;
-  --color-primaria: #8fa8ff;
-  --color-primaria-hover: #a6baff;
-  --color-primaria-ativa: #bccbff;
-  --color-sobre-primaria: #0e1530;
-  --color-destaque: #ff7a8a;
-  --color-borda: #7d88b0;
-  --color-foco: #b9c8ff;
+  --color-fundo: #1d1220;
+  --color-superficie: #2c1c31;
+  --color-texto: #f6ebe0;
+  --color-texto-suave: #d9c6bb;
+  --color-primaria: #f3a9c4;
+  --color-primaria-hover: #f7c1d4;
+  --color-primaria-ativa: #fad3e1;
+  --color-sobre-primaria: #1d1220;
+  --color-destaque: #f3a9c4;
+  --color-borda: #9c8494;
+  --color-foco: #d4b4ff;
+}
+
+/* Bandas das seções: redefinem os tokens no escopo da seção, então tudo dentro se adapta sozinho.
+   Contrastes: marrom texto 12,96:1 e rosa 8:1; roxa texto 12,24:1 e rosa 8,93:1; rosa = fundo e superfície trocados. */
+.banda-rosa {
+  --color-fundo: #fbe4ea;
+  --color-superficie: #f6eee4;
+}
+.banda-marrom,
+.banda-roxa {
+  --color-texto: #f6eee4;
+  --color-primaria-hover: #f9d0de;
+  --color-primaria-ativa: #fbe0ea;
+}
+.banda-marrom {
+  --color-fundo: #3a2117;
+  --color-superficie: #4a2c20;
+  --color-texto-suave: #e3cfc2;
+  --color-primaria: #f3a9c4;
+  --color-sobre-primaria: #3a2117;
+  --color-destaque: #f3a9c4;
+  --color-borda: #b08e7e;
+  --color-foco: #f3a9c4;
+}
+.banda-roxa {
+  --color-fundo: #3d1b57;
+  --color-superficie: #4d2a69;
+  --color-texto-suave: #e2d2e6;
+  --color-primaria: #f7bfd2;
+  --color-sobre-primaria: #3d1b57;
+  --color-destaque: #f7bfd2;
+  --color-borda: #a88cb8;
+  --color-foco: #f7bfd2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .banda-rosa { --color-fundo: #2c1c31; --color-superficie: #1d1220; }
+  :root:not([data-tema="claro"]) .banda-marrom { --color-fundo: #2b1913; --color-superficie: #3a2219; }
+  :root:not([data-tema="claro"]) .banda-roxa { --color-fundo: #2e1545; --color-superficie: #3d1b57; }
+}
+:root[data-tema="escuro"] .banda-rosa { --color-fundo: #2c1c31; --color-superficie: #1d1220; }
+:root[data-tema="escuro"] .banda-marrom { --color-fundo: #2b1913; --color-superficie: #3a2219; }
+:root[data-tema="escuro"] .banda-roxa { --color-fundo: #2e1545; --color-superficie: #3d1b57; }
+
+/* Movimento (E2-07): o GSAP (components/Movimento.tsx) só roda sem prefers-reduced-motion; o hover é a única animação em CSS. */
+@media (prefers-reduced-motion: no-preference) {
+  .via-levanta { transition: transform 0.2s ease-out, box-shadow 0.2s ease-out; }
+  .via-levanta:hover, .via-levanta:focus-within { transform: translateY(-2px); box-shadow: 0 6px 0 -2px var(--color-borda); }
 }
 
 /* Guardrail 4: anel de foco global. Outline segue a forma do elemento, então pílula continua pílula. */
