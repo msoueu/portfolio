@@ -1,6 +1,7 @@
 import type { Conteudo, Hero, Pagina, Secao, Via as ViaDados } from '@/lib/builders/tipos';
 import { classeFonteCase } from '@/lib/fontes-casos';
 import { Acao } from './Acao';
+import { BarraLeitura } from './BarraLeitura';
 import { BotaoWhatsApp } from './BotaoWhatsApp';
 import { Cabecalho } from './Cabecalho';
 import { botaoPrimario, botaoSecundario, folha, link, miolo } from './estilos';
@@ -15,6 +16,7 @@ import { Via } from './Via';
 export function RenderPagina({ pagina }: { pagina: Pagina }) {
   return (
     <>
+      {pagina.progressoLeitura && <BarraLeitura />}
       <Cabecalho dados={pagina.cabecalho} />
       <main id="conteudo" tabIndex={-1}>
         {pagina.hero.cores ? <HeroCase hero={pagina.hero} /> : <HeroTalao hero={pagina.hero} />}

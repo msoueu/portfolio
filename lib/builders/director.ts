@@ -128,7 +128,7 @@ export class PortfolioDirector {
       { id: 'proximo-pedido', titulo: site.hero.ctaPrimario, nivel: 2, conteudo: { tipo: 'acao', links: acoes } },
     );
 
-    const b = this.base('/#').withHero({ nivel: 1, numero: via.numero, titulo: p.titulo, subtitulo: `${p.nicho}. ${p.publico}`, ctaPrimario: acoes[0], fonte: via.fonte, cores: via.cores, rascunho: via.rascunho });
+    const b = this.base('/#').withReadingProgress().withHero({ nivel: 1, numero: via.numero, titulo: p.titulo, subtitulo: `${p.nicho}. ${p.publico}`, ctaPrimario: acoes[0], fonte: via.fonte, cores: via.cores, rascunho: via.rascunho });
     secoes.forEach((s, i) => b.withSection({ ...s, tom: CICLO_CASE[i % CICLO_CASE.length] } as Secao));
     return b.build();
   }

@@ -90,4 +90,6 @@ export interface Pagina {
   secoes: Secao[];
   rodape: Rodape;
   whatsapp: Link;
+  /** Barra de progresso de leitura (decorativa), só em páginas longas como a de case */
+  progressoLeitura: boolean;
 }

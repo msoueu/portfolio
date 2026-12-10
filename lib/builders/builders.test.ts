@@ -90,6 +90,12 @@ describe('PortfolioDirector', () => {
     expect(quem(null)).toMatchObject({ curriculo: undefined });
   });
 
+  it('só a página de case tem a barra de progresso de leitura', () => {
+    const d = new PortfolioDirector({ rascunhos: true, existe: () => false });
+    expect(d.home().progressoLeitura).toBe(false);
+    expect(d.casePage('lays-art').progressoLeitura).toBe(true);
+  });
+
   it('desafios e resultado entram no case quando existem e somem quando vazios', () => {
     const ids = (projetos = lerProjetos()) => new PortfolioDirector({ rascunhos: true, existe: () => false, projetos }).casePage('lays-art').secoes.map((s) => s.id);
     expect(ids()).toEqual(['pedido', 'entrega', 'desafios', 'resultado', 'destaques', 'acessibilidade', 'stack', 'proximo-pedido']);

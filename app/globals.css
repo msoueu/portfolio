@@ -136,6 +136,15 @@
   .via-levanta:hover, .via-levanta:focus-within { transform: translateY(-2px); box-shadow: 0 6px 0 -2px var(--color-borda); }
 }
 
+/* Barra de progresso de leitura: animação ligada à rolagem, sem JS onde o navegador suporta */
+@supports (animation-timeline: scroll()) {
+  .barra-leitura { animation: barra-leitura linear both; animation-timeline: scroll(root); }
+  @keyframes barra-leitura { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .barra-leitura { display: none; }
+}
+
 /* Guardrail 4: anel de foco global. Outline segue a forma do elemento, então pílula continua pílula. */
 @layer base {
   :focus-visible {

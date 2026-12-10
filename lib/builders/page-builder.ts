@@ -7,6 +7,7 @@ export class PageBuilder {
   private secoes: Secao[] = [];
   private rodape?: Rodape;
   private whatsapp?: Link;
+  private progresso = false;
 
   withHeader(cabecalho: Cabecalho) {
     this.cabecalho = cabecalho;
@@ -21,6 +22,12 @@ export class PageBuilder {
 
   withSection(secao: Secao) {
     this.secoes.push(secao);
+    return this;
+  }
+
+  /** Barra fina no topo que acompanha a leitura; decorativa e desligada com movimento reduzido. */
+  withReadingProgress() {
+    this.progresso = true;
     return this;
   }
 
@@ -52,6 +59,6 @@ export class PageBuilder {
     const semRotulo = links.find((l) => !l.rotulo.trim() || !l.href);
     if (semRotulo) throw new Error(`Link sem rótulo ou destino: ${JSON.stringify(semRotulo)}`);
 
-    return { cabecalho: this.cabecalho, hero: this.hero, secoes: this.secoes, rodape: this.rodape, whatsapp: this.whatsapp! };
+    return { cabecalho: this.cabecalho, hero: this.hero, secoes: this.secoes, rodape: this.rodape, whatsapp: this.whatsapp!, progressoLeitura: this.progresso };
   }
 }
