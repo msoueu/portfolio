@@ -3,7 +3,9 @@ import type { Contato, Projeto } from '@/lib/tipos';
 import { linkWhatsapp } from '@/lib/whatsapp';
 import { PageBuilder } from './page-builder';
 import { ProjectCardBuilder } from './project-card-builder';
-import type { Cabecalho, Link, Pagina, Rodape, Via } from './tipos';
+import type { Cabecalho, Link, Pagina, Rodape, Secao, Tom, Via } from './tipos';
+
+const CICLO_CASE: Tom[] = ['bege', 'rosa', 'roxa', 'bege', 'rosa', 'marrom'];
 
 interface Dependencias {
   projetos: Projeto[];
@@ -109,17 +111,26 @@ export class PortfolioDirector {
     const acoes: Link[] = [this.whatsapp(t.ctaPrimario, t.mensagemWhatsapp.replace('{titulo}', p.titulo))];
     if (p.links.site) acoes.push({ rotulo: t.verSite, href: p.links.site, externo: true });
 
-    const b = this.base('/#')
-      .withHero({ nivel: 1, numero: via.numero, titulo: p.titulo, subtitulo: `${p.nicho}. ${p.publico}`, ctaPrimario: acoes[0], fonte: via.fonte, cores: via.cores, rascunho: via.rascunho })
-      .withSection({ id: 'pedido', titulo: t.problema, nivel: 2, tom: 'bege', conteudo: { tipo: 'texto', paragrafos: [p.problema] } })
-      .withSection({ id: 'entrega', titulo: t.solucao, nivel: 2, tom: 'rosa', conteudo: { tipo: 'texto', paragrafos: [p.solucao] } })
-      .withSection({ id: 'destaques', titulo: t.destaques, nivel: 2, tom: 'bege', conteudo: { tipo: 'itens', itens: p.destaques } })
-      .withSection({ id: 'acessibilidade', titulo: t.acessibilidade, nivel: 2, tom: 'roxa', conteudo: { tipo: 'itens', itens: p.acessibilidade } });
-    if (via.screenshots.length) b.withSection({ id: 'telas', titulo: t.telas, nivel: 2, tom: 'bege', conteudo: { tipo: 'telas', screenshots: via.screenshots } });
-    return b
-      .withSection({ id: 'stack', titulo: t.stack, nivel: 2, tom: 'rosa', conteudo: { tipo: 'itens', itens: p.stack } })
-      .withSection({ id: 'proximo-pedido', titulo: site.hero.ctaPrimario, nivel: 2, tom: 'marrom', conteudo: { tipo: 'acao', links: acoes } })
-      .build();
+    // Seções opcionais somem quando vazias; as cores das bandas giram na ordem final (ADR 009)
+    const secoes: Omit<Secao, 'tom'>[] = [
+      { id: 'pedido', titulo: t.problema, nivel: 2, conteudo: { tipo: 'texto', paragrafos: [p.problema] } },
+      { id: 'entrega', titulo: t.solucao, nivel: 2, conteudo: { tipo: 'texto', paragrafos: [p.solucao] } },
+    ];
+    if (p.desafios?.length) secoes.push({ id: 'desafios', titulo: t.desafios, nivel: 2, conteudo: { tipo: 'itens', itens: p.desafios } });
+    if (p.resultado?.length) secoes.push({ id: 'resultado', titulo: t.resultado, nivel: 2, conteudo: { tipo: 'itens', itens: p.resultado } });
+    secoes.push(
+      { id: 'destaques', titulo: t.destaques, nivel: 2, conteudo: { tipo: 'itens', itens: p.destaques } },
+      { id: 'acessibilidade', titulo: t.acessibilidade, nivel: 2, conteudo: { tipo: 'itens', itens: p.acessibilidade } },
+    );
+    if (via.screenshots.length) secoes.push({ id: 'telas', titulo: t.telas, nivel: 2, conteudo: { tipo: 'telas', screenshots: via.screenshots } });
+    secoes.push(
+      { id: 'stack', titulo: t.stack, nivel: 2, conteudo: { tipo: 'itens', itens: p.stack } },
+      { id: 'proximo-pedido', titulo: site.hero.ctaPrimario, nivel: 2, conteudo: { tipo: 'acao', links: acoes } },
+    );
+
+    const b = this.base('/#').withHero({ nivel: 1, numero: via.numero, titulo: p.titulo, subtitulo: `${p.nicho}. ${p.publico}`, ctaPrimario: acoes[0], fonte: via.fonte, cores: via.cores, rascunho: via.rascunho });
+    secoes.forEach((s, i) => b.withSection({ ...s, tom: CICLO_CASE[i % CICLO_CASE.length] } as Secao));
+    return b.build();
   }
 
   private whatsapp(rotulo: string, mensagem: string): Link {

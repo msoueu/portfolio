@@ -17,6 +17,9 @@ export interface Projeto {
   publico: string;
   problema: string;
   solucao: string;
+  /** Opcional: só fatos reais; a seção some se vazio */
+  desafios?: string[];
+  resultado?: string[];
   stack: string[];
   destaques: string[];
   /** Obrigatório e não vazio: o que o case entrega de acessível */

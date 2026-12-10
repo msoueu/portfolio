@@ -6,6 +6,15 @@
   "publico": "Quem pesquisa estilo de tatuagem e quer pedir orçamento.",
   "problema": "A Lays queria um site no layout que ela mesma mandou, para mostrar os trabalhos e receber pedidos de orçamento.",
   "solucao": "Site de uma página seguindo o layout da cliente, com abertura animada, Sobre, Trabalhos e orçamento pelo direct do Instagram, montado sobre o esqueleto da confeitaria.",
+  "desafios": [
+    "Implementar o layout enviado pela própria cliente.",
+    "Reaproveitar o esqueleto da confeitaria sem alterar o site original.",
+    "Receber orçamento sem o WhatsApp da cliente: o pedido vai pelo direct do Instagram."
+  ],
+  "resultado": [
+    "Site de uma página no ar, com a abertura animada escondida do leitor de tela.",
+    "Cabeçalhos de segurança configurados: CSP, HSTS, X-Frame-Options, Referrer-Policy e Permissions-Policy."
+  ],
   "stack": [
     "Next.js 15",
     "TypeScript",

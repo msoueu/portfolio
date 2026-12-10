@@ -6,6 +6,16 @@
   "publico": "Famílias e pessoas em urgência criminal, no celular e com medo, e clientes que pesquisam e comparam advogados com calma.",
   "problema": "Quem está numa prisão em flagrante ou investigação precisa achar o contato da advogada em segundos, e a publicidade é limitada pelo Código de Ética da OAB e pelo Provimento nº 205/2021.",
   "solucao": "Site institucional sóbrio, com plantão e WhatsApp sempre à mão, autoridade construída só com fatos reais da trajetória e uma estátua da Justiça em 3D que carrega sob demanda sem pesar a página.",
+  "desafios": [
+    "Publicidade limitada pelo Código de Ética da OAB e pelo Provimento nº 205/2021: sem promessa de resultado e sem captação de clientela.",
+    "Uma estátua 3D que não pode pesar o site para quem chega com pressa, no celular.",
+    "Quem está numa urgência criminal precisa achar o contato em segundos, em qualquer tela."
+  ],
+  "resultado": [
+    "Site no ar em advheloisamaximo.vercel.app.",
+    "Estátua carregada sob demanda, com a câmera guiada pela rolagem.",
+    "Meta WCAG 2.2 AA com contraste de 7:1 no texto, e painel para a advogada editar os textos sem mexer no código."
+  ],
   "stack": [
     "React 19 (Create React App)",
     "Three.js",

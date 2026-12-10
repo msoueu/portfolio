@@ -90,6 +90,13 @@ describe('PortfolioDirector', () => {
     expect(quem(null)).toMatchObject({ curriculo: undefined });
   });
 
+  it('desafios e resultado entram no case quando existem e somem quando vazios', () => {
+    const ids = (projetos = lerProjetos()) => new PortfolioDirector({ rascunhos: true, existe: () => false, projetos }).casePage('lays-art').secoes.map((s) => s.id);
+    expect(ids()).toEqual(['pedido', 'entrega', 'desafios', 'resultado', 'destaques', 'acessibilidade', 'stack', 'proximo-pedido']);
+    const sem = lerProjetos().map((p) => ({ ...p, desafios: [], resultado: undefined }));
+    expect(ids(sem)).toEqual(['pedido', 'entrega', 'destaques', 'acessibilidade', 'stack', 'proximo-pedido']);
+  });
+
   it('screenshot que não existe no disco cai fora do card (CI sem public/shots)', () => {
     const d = new PortfolioDirector({ rascunhos: true, existe: () => false });
     expect(d.home().secoes[0].conteudo).toMatchObject({ tipo: 'vias' });

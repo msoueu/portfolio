@@ -121,7 +121,9 @@
     "verSite": "Ver o site no ar",
     "ctaPrimario": "Fazer um pedido parecido",
     "mensagemWhatsapp": "Oi, Emy! Vi o case {titulo} no seu portfólio e quero algo parecido.",
-    "rascunho": "rascunho"
+    "rascunho": "rascunho",
+    "desafios": "Desafios técnicos",
+    "resultado": "Resultado"
   },
   "quemFaz": {
     "titulo": "Quem faz os pedidos",
