@@ -100,6 +100,8 @@ test.describe('c) só teclado', () => {
     await caso.focus();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/laysart/);
+    // Depois da troca de página (com ou sem transição) o foco vai para o conteúdo
+    await expect(page.locator('#conteudo')).toBeFocused();
     await page.goBack();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Sites sob medida/);
 
@@ -159,4 +161,15 @@ test.describe('d) checagens gerais', () => {
     const ocultos = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[data-revelar]')].filter((el) => getComputedStyle(el).opacity !== '1').length);
     expect(ocultos).toBe(0);
   });
+});
+
+test('com movimento reduzido a troca de página funciona sem transição e o foco vai para o conteúdo', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('link', { name: /Ver o pedido de Bruna Confeitaria/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bruna Confeitaria');
+  await expect(page.locator('#conteudo')).toBeFocused();
+  await expect(page.locator('.barra-leitura')).toBeHidden();
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Sites sob medida/);
 });

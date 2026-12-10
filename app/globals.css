@@ -136,6 +136,15 @@
   .via-levanta:hover, .via-levanta:focus-within { transform: translateY(-2px); box-shadow: 0 6px 0 -2px var(--color-borda); }
 }
 
+/* Transição entre páginas (components/TransicaoNavegacao.tsx): 200 ms, só opacity e transform */
+::view-transition-old(root) { animation: 120ms ease-in both sair-pagina; }
+::view-transition-new(root) { animation: 200ms cubic-bezier(0.22, 1, 0.36, 1) both entrar-pagina; }
+@keyframes sair-pagina { to { opacity: 0; } }
+@keyframes entrar-pagina { from { opacity: 0; transform: translateY(0.5rem); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
 /* Barra de progresso de leitura: animação ligada à rolagem, sem JS onde o navegador suporta */
 @supports (animation-timeline: scroll()) {
   .barra-leitura { animation: barra-leitura linear both; animation-timeline: scroll(root); }

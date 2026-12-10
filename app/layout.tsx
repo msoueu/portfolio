@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Martian_Mono, Reenie_Beanie, Schibsted_Grotesk } from 'next/font/google';
 import { scriptTema } from '@/components/BotaoTema';
+import { TransicaoNavegacao } from '@/components/TransicaoNavegacao';
 import { jsonLdPessoa, metadataBase } from '@/lib/seo';
 import './globals.css';
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Pular para o conteúdo
         </a>
         {children}
+        <TransicaoNavegacao />
       </body>
     </html>
   );
