@@ -96,6 +96,13 @@ describe('PortfolioDirector', () => {
     expect(d.casePage('lays-art').progressoLeitura).toBe(true);
   });
 
+  it('o fluxo vira seção com descrição para o diagrama só no case que tem fluxo', () => {
+    const d = new PortfolioDirector({ rascunhos: true, existe: () => false });
+    const fluxo = d.casePage('bruna-confeitaria').secoes.find((s) => s.id === 'fluxo');
+    expect(fluxo?.conteudo).toMatchObject({ tipo: 'fluxo', descricao: expect.stringContaining('Cardápio, Sacola, Finalizar') });
+    expect(d.casePage('lays-art').secoes.some((s) => s.id === 'fluxo')).toBe(false);
+  });
+
   it('desafios e resultado entram no case quando existem e somem quando vazios', () => {
     const ids = (projetos = lerProjetos()) => new PortfolioDirector({ rascunhos: true, existe: () => false, projetos }).casePage('lays-art').secoes.map((s) => s.id);
     expect(ids()).toEqual(['pedido', 'entrega', 'desafios', 'resultado', 'destaques', 'acessibilidade', 'stack', 'proximo-pedido']);

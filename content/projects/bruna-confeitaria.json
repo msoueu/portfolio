@@ -16,6 +16,31 @@
     "Checkout próprio com Pix e cartão pela InfinitePay, acompanhamento por link e comprovante em PDF.",
     "App Android para a dona aceitar pedidos e acompanhar a produção, com notificação push a cada pedido."
   ],
+  "fluxo": {
+    "titulo": "Do cardápio ao pedido entregue",
+    "etapas": [
+      {
+        "nome": "Cardápio",
+        "detalhe": "O cliente vê os produtos com fotos e preços reais."
+      },
+      {
+        "nome": "Sacola",
+        "detalhe": "Monta o pedido no celular, sem criar conta."
+      },
+      {
+        "nome": "Finalizar",
+        "detalhe": "Envia a mensagem pronta no WhatsApp da loja ou paga com Pix ou cartão pela InfinitePay."
+      },
+      {
+        "nome": "Painel e app",
+        "detalhe": "A loja recebe no painel /admin e no app Android, com notificação push."
+      },
+      {
+        "nome": "Acompanhar",
+        "detalhe": "O cliente acompanha pelo link do pedido e recebe o comprovante em PDF."
+      }
+    ]
+  },
   "stack": [
     "Next.js 15",
     "TypeScript",

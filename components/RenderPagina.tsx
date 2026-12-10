@@ -4,6 +4,7 @@ import { Acao } from './Acao';
 import { BarraLeitura } from './BarraLeitura';
 import { BotaoWhatsApp } from './BotaoWhatsApp';
 import { Cabecalho } from './Cabecalho';
+import { Fluxo } from './Fluxo';
 import { botaoPrimario, botaoSecundario, folha, link, miolo } from './estilos';
 import { Monograma } from './Monograma';
 import { Movimento } from './Movimento';
@@ -338,6 +339,9 @@ function ConteudoSecao({ conteudo: c }: { conteudo: Conteudo }) {
           </div>
         </div>
       );
+
+    case 'fluxo':
+      return <Fluxo etapas={c.etapas} descricao={c.descricao} />;
 
     case 'texto':
       return (

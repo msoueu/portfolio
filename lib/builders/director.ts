@@ -118,6 +118,7 @@ export class PortfolioDirector {
     ];
     if (p.desafios?.length) secoes.push({ id: 'desafios', titulo: t.desafios, nivel: 2, conteudo: { tipo: 'itens', itens: p.desafios } });
     if (p.resultado?.length) secoes.push({ id: 'resultado', titulo: t.resultado, nivel: 2, conteudo: { tipo: 'itens', itens: p.resultado } });
+    if (p.fluxo?.etapas.length) secoes.push({ id: 'fluxo', titulo: p.fluxo.titulo, nivel: 2, conteudo: { tipo: 'fluxo', descricao: `${p.fluxo.titulo}: ${p.fluxo.etapas.map((e) => e.nome).join(', ')}.`, etapas: p.fluxo.etapas } });
     secoes.push(
       { id: 'destaques', titulo: t.destaques, nivel: 2, conteudo: { tipo: 'itens', itens: p.destaques } },
       { id: 'acessibilidade', titulo: t.acessibilidade, nivel: 2, conteudo: { tipo: 'itens', itens: p.acessibilidade } },

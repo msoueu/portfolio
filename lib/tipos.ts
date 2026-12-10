@@ -20,6 +20,8 @@ export interface Projeto {
   /** Opcional: só fatos reais; a seção some se vazio */
   desafios?: string[];
   resultado?: string[];
+  /** Opcional: fluxo do produto em etapas, vira diagrama SVG + lista na página do case */
+  fluxo?: { titulo: string; etapas: { nome: string; detalhe: string }[] };
   stack: string[];
   destaques: string[];
   /** Obrigatório e não vazio: o que o case entrega de acessível */

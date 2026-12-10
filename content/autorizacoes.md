@@ -54,3 +54,11 @@ Escritos só com fatos dos PRODUCT.md, do LEIA-ME e do currículo. Corrija o que
 
 - Site de uma página no ar, com a abertura animada escondida do leitor de tela.
 - Cabeçalhos de segurança configurados: CSP, HSTS, X-Frame-Options, Referrer-Policy e Permissions-Policy.
+
+### bruna-confeitaria · fluxo (diagrama)
+
+1. Cardápio: o cliente vê os produtos com fotos e preços reais.
+2. Sacola: monta o pedido no celular, sem criar conta.
+3. Finalizar: envia a mensagem pronta no WhatsApp da loja ou paga com Pix ou cartão pela InfinitePay.
+4. Painel e app: a loja recebe no painel /admin e no app Android, com notificação push.
+5. Acompanhar: o cliente acompanha pelo link do pedido e recebe o comprovante em PDF.
