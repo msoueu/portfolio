@@ -1,6 +1,6 @@
 # ADR 004 · three.js opcional e sob demanda
 
-- Estado: Proposto (decidir na Etapa 6)
+- Estado: Aceito e implementado em 2026-12-10 (pilha de vias do hero, `components/Pilha3D.tsx`)
 - Data: 2026-12-09
 
 ## Contexto
@@ -34,3 +34,15 @@ ele for aprovado na Etapa 6. Nada de 3D é implementado agora.
 6. **Nenhuma informação só na cena** (guardrail 9) e **nada que pisque** mais de 3 vezes por segundo.
 7. **Orçamento:** a cena não pode baixar o Lighthouse do celular (que nem a carrega) e o do computador fica ≥ 90 em
    desempenho; o pacote 3D carregado depois da interação não entra no LCP.
+
+## Implementação (2026-12-10)
+
+- **Efeito:** as três vias atrás da folha do hero viram uma pilha em three.js (planos com MeshBasicMaterial, sem luz
+  nem sombra calculada), que inclina leve com o ponteiro e desce um pouco com a rolagem.
+- **Carregamento:** `three` do npm por `import()` em `requestIdleCallback` (ou 1,2 s no Safari); fica fora do First
+  Load JS (124 kB compartilhado). Só com `(min-width: 1024px) and (hover: hover) and (pointer: fine)`, sem movimento
+  reduzido e com WebGL.
+- **Reserva:** a pilha em DOM continua no HTML; some só quando a cena está pronta e volta se o contexto WebGL se perder.
+- **Saúde:** canvas `aria-hidden`, `tabindex=-1`, ao lado do h1 (teste confere); pausa com a aba oculta ou fora da tela;
+  geometrias, materiais e renderer descartados ao desmontar; sem WebGL não há erro no console (teste).
+- **Medido:** Lighthouse do build exportado, computador 100/100/100/100 e celular 96/100/100/100.
