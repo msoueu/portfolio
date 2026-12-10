@@ -13,3 +13,4 @@ Cada decisão de arquitetura fica num arquivo numerado. Uma decisão nunca é ap
 | [006](006-stack.md) | Next.js 15 + TypeScript + Tailwind v4 na Cloudflare via OpenNext | Parcialmente substituído por 008 |
 | [007](007-ia-fora-do-git.md) | Todo conteúdo de IA fica fora do git | Aceito |
 | [008](008-github-pages.md) | Site estático (`output: 'export'`) no GitHub Pages | Aceito |
+| [009](009-quatro-cores.md) | Rosa, bege, marrom e roxo intercalados nas seções | Aceito |
