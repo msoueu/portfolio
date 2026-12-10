@@ -137,5 +137,12 @@
   "historico": {
     "titulo": "Histórico de pedidos",
     "intro": "Antes do código veio o atendimento: é dele que vem o olhar de quem usa."
+  },
+  "url": "https://msoueu.github.io/portfolio",
+  "seo": {
+    "titulo": "Emylaine Felix · Sites sob medida para pequenos negócios",
+    "descricao": "Desenvolvedora front-end em Socorro/SE. Sites feitos do zero para o seu negócio, com acessibilidade de verdade (WCAG 2.2 AA). Peça pelo WhatsApp.",
+    "imagem": "/og.png",
+    "imagemAlt": "Folha de talão de pedido com o título Sites sob medida para pequenos negócios e o nome Emylaine Felix"
   }
 }

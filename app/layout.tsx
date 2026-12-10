@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Martian_Mono, Reenie_Beanie, Schibsted_Grotesk } from 'next/font/google';
 import { scriptTema } from '@/components/BotaoTema';
+import { jsonLdPessoa, metadataBase } from '@/lib/seo';
 import './globals.css';
 
 // O <main id="conteudo"> fica no RenderPagina, depois do cabeçalho (o skip link pula a navegação).
@@ -13,17 +14,13 @@ const caneta = Reenie_Beanie({ subsets: ['latin'], weight: '400', display: 'swap
 // form-action 'none': o contato só abre o WhatsApp pelo JavaScript (ADR 005). frame-ancestors não vale em <meta>.
 const CSP = "base-uri 'self'; object-src 'none'; form-action 'none'";
 
-export const metadata: Metadata = {
-  title: 'Emylaine Felix · Portfólio',
-  description: 'Sites sob medida com foco em UI/UX.',
-  referrer: 'strict-origin-when-cross-origin',
-};
+export const metadata: Metadata = metadataBase();
 
 export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#faf9f5' },
-    { media: '(prefers-color-scheme: dark)', color: '#0e1530' },
+    { media: '(prefers-color-scheme: light)', color: '#f6eee4' },
+    { media: '(prefers-color-scheme: dark)', color: '#1d1220' },
   ],
 };
 
@@ -33,6 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CSP} />
         <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdPessoa()) }} />
       </head>
       <body id="topo" className="bg-fundo font-impresso text-corpo text-texto antialiased">
         {/* Guardrail 3: primeiro Tab da página pula a navegação (padrão da confeitaria) */}
