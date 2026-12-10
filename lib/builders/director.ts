@@ -1,5 +1,6 @@
 import { contato as contatoReal, lerProjetos, mostrarRascunhos, perfil as perfilReal, screenshotExiste, site as siteReal, tamanhoArquivo, type Perfil, type Site } from '@/lib/conteudo';
 import type { Contato, Projeto } from '@/lib/tipos';
+import { asset } from '@/lib/asset';
 import { linkWhatsapp } from '@/lib/whatsapp';
 import { PageBuilder } from './page-builder';
 import { ProjectCardBuilder } from './project-card-builder';
@@ -91,7 +92,7 @@ export class PortfolioDirector {
           idiomas: { titulo: site.quemFaz.idiomas, itens: perfil.idiomas },
           jeito: { titulo: site.quemFaz.jeito, itens: perfil.comportamentais },
           perfis: { titulo: site.quemFaz.perfis, links: this.canais().filter((l) => [this.d.contato.github, this.d.contato.linkedin, this.d.contato.behance].includes(l.href)) },
-          curriculo: this.d.curriculo ? { rotulo: site.quemFaz.curriculo.replace('{tamanho}', this.d.curriculo), href: CURRICULO, externo: true } : undefined,
+          curriculo: this.d.curriculo ? { rotulo: site.quemFaz.curriculo.replace('{tamanho}', this.d.curriculo), href: asset(CURRICULO), externo: true } : undefined,
         },
       })
       .withSection({ id: 'habilidades', titulo: site.habilidades.titulo, nivel: 2, tom: 'bege', conteudo: { tipo: 'habilidades', intro: site.habilidades.intro, grupos: perfil.habilidades } })
