@@ -38,4 +38,5 @@ export interface Contato {
   email: string;
   github: string;
   linkedin: string;
+  behance: string;
 }

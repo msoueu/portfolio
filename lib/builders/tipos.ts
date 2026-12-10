@@ -65,7 +65,7 @@ export type Conteudo =
   | { tipo: 'itens'; itens: string[] }
   | { tipo: 'telas'; screenshots: Screenshot[] }
   | { tipo: 'acao'; links: Link[] }
-  | { tipo: 'quem-faz'; nome: string; titulo: string; local: string; paragrafos: string[]; especialidades: string[]; idiomas: { titulo: string; itens: string[] }; jeito: { titulo: string; itens: string[] }; curriculo?: Link }
+  | { tipo: 'quem-faz'; nome: string; titulo: string; local: string; paragrafos: string[]; especialidades: string[]; idiomas: { titulo: string; itens: string[] }; jeito: { titulo: string; itens: string[] }; perfis: { titulo: string; links: Link[] }; curriculo?: Link }
   | { tipo: 'habilidades'; intro: string; grupos: { grupo: string; itens: string[] }[] }
   | { tipo: 'historico'; intro: string; itens: { periodo: string; titulo: string; onde: string; situacao: string; itens: string[] }[] };
 

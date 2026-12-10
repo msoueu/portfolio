@@ -45,7 +45,7 @@ test.describe('a) dona de pequeno negócio, no celular', () => {
 test.describe('b) recrutador, no computador', () => {
   test.skip(({ isMobile }) => !!isMobile, 'jornada de computador');
 
-  test('acha stack, experiência, formação, GitHub, LinkedIn e o currículo em até 2 cliques', async ({ page }) => {
+  test('acha stack, experiência, formação, GitHub, LinkedIn, Behance e o currículo em até 2 cliques', async ({ page }) => {
     await page.goto('/');
     let cliques = 0;
     await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Sobre' }).click();
@@ -62,6 +62,10 @@ test.describe('b) recrutador, no computador', () => {
     await expect(page.getByRole('heading', { level: 3, name: /Análise e Desenvolvimento de Sistemas/ })).toBeAttached();
     await expect(page.getByRole('link', { name: /GitHub: github\.com\/msoueu/ }).first()).toBeAttached();
     await expect(page.getByRole('link', { name: /LinkedIn: linkedin\.com\/in\/emylaine-felix-dev/ }).first()).toBeAttached();
+    // Portfólio de design no Sobre, sem clique a mais
+    const behance = page.locator('#quem-faz').getByRole('link', { name: /Behance: behance\.net\/emylainsantos \(abre em nova aba\)/ });
+    await expect(behance).toBeInViewport();
+    await expect(behance).toHaveAttribute('rel', 'noopener noreferrer');
 
     registrar('b-computador', { cliquesAteCurriculo: cliques, limite: 2 });
     expect(cliques).toBeLessThanOrEqual(2);

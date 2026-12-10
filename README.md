@@ -55,3 +55,4 @@ docs/adr/          decisões de arquitetura
 - E-mail: emylainefelixdev@gmail.com
 - GitHub: [msoueu](https://github.com/msoueu)
 - LinkedIn: [emylaine-felix-dev](https://www.linkedin.com/in/emylaine-felix-dev/)
+- Behance: [emylainsantos](https://www.behance.net/emylainsantos)

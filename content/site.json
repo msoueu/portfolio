@@ -100,6 +100,10 @@
       {
         "rotulo": "LinkedIn",
         "tipo": "linkedin"
+      },
+      {
+        "rotulo": "Behance",
+        "tipo": "behance"
       }
     ]
   },
@@ -123,7 +127,8 @@
     "titulo": "Quem faz os pedidos",
     "curriculo": "Baixar currículo (PDF, {tamanho})",
     "idiomas": "Idiomas",
-    "jeito": "Jeito de trabalhar"
+    "jeito": "Jeito de trabalhar",
+    "perfis": "Onde ver mais"
   },
   "habilidades": {
     "titulo": "Itens do pedido",

@@ -88,6 +88,7 @@ export class PortfolioDirector {
           especialidades: perfil.especialidades,
           idiomas: { titulo: site.quemFaz.idiomas, itens: perfil.idiomas },
           jeito: { titulo: site.quemFaz.jeito, itens: perfil.comportamentais },
+          perfis: { titulo: site.quemFaz.perfis, links: this.canais().filter((l) => [this.d.contato.github, this.d.contato.linkedin, this.d.contato.behance].includes(l.href)) },
           curriculo: this.d.curriculo ? { rotulo: site.quemFaz.curriculo.replace('{tamanho}', this.d.curriculo), href: CURRICULO, externo: true } : undefined,
         },
       })
@@ -134,6 +135,7 @@ export class PortfolioDirector {
       email: { valor: contato.email, href: `mailto:${contato.email}` },
       github: { valor: semProtocolo(contato.github), href: contato.github, externo: true },
       linkedin: { valor: semProtocolo(contato.linkedin), href: contato.linkedin, externo: true },
+      behance: { valor: semProtocolo(contato.behance), href: contato.behance, externo: true },
     };
     return site.contato.canais.map((c) => {
       const { valor, ...link } = porTipo[c.tipo];

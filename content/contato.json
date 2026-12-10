@@ -1,6 +1,10 @@
 {
-  "whatsapp": { "exibicao": "+55 79 8132-1949", "numero": "557981321949" },
+  "whatsapp": {
+    "exibicao": "+55 79 8132-1949",
+    "numero": "557981321949"
+  },
   "email": "emylainefelixdev@gmail.com",
   "github": "https://github.com/msoueu",
-  "linkedin": "https://www.linkedin.com/in/emylaine-felix-dev/"
+  "linkedin": "https://www.linkedin.com/in/emylaine-felix-dev/",
+  "behance": "https://www.behance.net/emylainsantos"
 }

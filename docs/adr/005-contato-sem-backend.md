@@ -11,6 +11,7 @@ Contato por:
 - E-mail emylainefelixdev@gmail.com
 - GitHub https://github.com/msoueu
 - LinkedIn https://www.linkedin.com/in/emylaine-felix-dev/
+- Behance https://www.behance.net/emylainsantos (aprovado pela Emy em 2026-12-10)
 
 O formulário (`FormBuilder`, multi-step) monta a mensagem e abre o WhatsApp pelo JavaScript, como no site da Lays. A
 CSP usa `form-action 'none'`.

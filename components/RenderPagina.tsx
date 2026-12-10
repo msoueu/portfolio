@@ -195,6 +195,14 @@ function ConteudoSecao({ conteudo: c }: { conteudo: Conteudo }) {
                 </li>
               ))}
             </ul>
+            <h3 className="mt-6 font-numeros text-pequeno text-texto-suave">{c.perfis.titulo.toUpperCase()}</h3>
+            <ul className="mt-1 grid">
+              {c.perfis.links.map((l) => (
+                <li key={l.href} className="border-b border-borda">
+                  <Acao link={l} className={`${link} flex min-h-alvo items-center break-all`} />
+                </li>
+              ))}
+            </ul>
             {c.curriculo && <Acao link={c.curriculo} className={`${botaoPrimario} mt-8 w-full sm:w-auto`} />}
           </div>
           <div>
