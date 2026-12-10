@@ -20,7 +20,8 @@ export default defineConfig({
     { name: 'celular', use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
     { name: 'computador', use: { viewport: { width: 1440, height: 900 } } },
   ],
-  webServer: {
+  // SEM_SERVIDOR=1: o servidor já está no ar (smoke do CI em /portfolio, ou o site publicado)
+  webServer: process.env.SEM_SERVIDOR ? undefined : {
     command: 'npm run build && npm run start',
     url: process.env.BASE ?? 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
