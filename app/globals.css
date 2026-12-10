@@ -1,16 +1,97 @@
 @import "tailwindcss";
 
-/* Tokens provisórios. Os definitivos vêm do Figma na Etapa 2 (ADR 003). */
+/* Direção Talão de Pedido (E2-09). Contrastes calculados em brutos/direcoes.json (fora do git).
+   Duas Tintas: só a tinta do carbono e o carimbo; outra cor só vem de um case, dentro do card dele.
+   Carimbo Não É Botão: destaque marca estado (entregue, novo, erro), nunca ação; ação é a primária.
+   Caneta Só Preenche: --font-caneta só em palavras curtas, nunca em parágrafo nem abaixo de 3rem (a Reenie Beanie tem olho pequeno).
+   Fonte do Case Fica no Case: na home o nome do case é wordmark SVG; a fonte dele só carrega na página dele. */
 @theme {
-  --color-fundo: #faf8f5;
-  --color-texto: #1c1a17;
-  --color-destaque: #b4462f;
+  /* Tema claro (padrão). Texto/fundo 15,16:1; botão 7,91:1; hover 10,35:1; ativa 12,66:1 */
+  --color-fundo: #faf9f5;
+  --color-superficie: #fde9ee;
+  --color-texto: #14213d;
+  --color-texto-suave: #3e4a66;
+  --color-primaria: #1f3fbf;
+  --color-primaria-hover: #17309a;
+  --color-primaria-ativa: #122678;
+  --color-sobre-primaria: #faf9f5;
+  --color-destaque: #c8102e;
+  --color-borda: #6b7794;
+  --color-foco: #1f3fbf;
+
+  --radius-padrao: 2px;
+  --radius-carimbo: 4px;
+
+  /* Espaçamento: escala padrão do Tailwind (unidade 4px): 1, 2, 3, 4, 6, 8, 12, 16 = 4 a 64px. Alvo de toque mínimo 48px (guardrail 5). */
+  --spacing-alvo: 3rem;
+
+  --text-display: 4.5rem;
+  --text-display--line-height: 1;
+  --text-h1: 3rem;
+  --text-h1--line-height: 1.05;
+  --text-h2: 2rem;
+  --text-h2--line-height: 1.15;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.3;
+  --text-corpo: 1.125rem;
+  --text-corpo--line-height: 1.6;
+  --text-pequeno: 0.875rem;
+  --text-pequeno--line-height: 1.45;
+}
+
+/* As variáveis --fonte-* vêm do next/font no layout.tsx */
+@theme inline {
+  --font-impresso: var(--fonte-impresso), system-ui, sans-serif;
+  --font-numeros: var(--fonte-numeros), ui-monospace, monospace;
+  --font-caneta: var(--fonte-caneta), cursive;
+}
+
+/* Tema escuro: o próprio papel carbono. Texto/fundo 15,90:1; botão 7,88:1; hover 9,49:1; ativa 11,23:1 */
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  :root[data-tema="claro"] {
+    color-scheme: light;
+  }
+  :root[data-tema="escuro"] {
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --color-fundo: #0e1530;
+    --color-superficie: #18214a;
+    --color-texto: #f3f1ea;
+    --color-texto-suave: #c3c8d9;
+    --color-primaria: #8fa8ff;
+    --color-primaria-hover: #a6baff;
+    --color-primaria-ativa: #bccbff;
+    --color-sobre-primaria: #0e1530;
+    --color-destaque: #ff7a8a;
+    --color-borda: #7d88b0;
+    --color-foco: #b9c8ff;
+  }
+}
+:root[data-tema="escuro"] {
+  --color-fundo: #0e1530;
+  --color-superficie: #18214a;
+  --color-texto: #f3f1ea;
+  --color-texto-suave: #c3c8d9;
+  --color-primaria: #8fa8ff;
+  --color-primaria-hover: #a6baff;
+  --color-primaria-ativa: #bccbff;
+  --color-sobre-primaria: #0e1530;
+  --color-destaque: #ff7a8a;
+  --color-borda: #7d88b0;
+  --color-foco: #b9c8ff;
 }
 
 /* Guardrail 4: anel de foco global. Outline segue a forma do elemento, então pílula continua pílula. */
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--color-destaque);
+    outline: 2px solid var(--color-foco);
     outline-offset: 3px;
   }
   :focus:not(:focus-visible) { outline: none; }

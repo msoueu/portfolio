@@ -5,11 +5,14 @@ import { expect, test } from '@playwright/test';
 const rotas = ['/'];
 
 for (const rota of rotas) {
-  test(`axe sem violações em ${rota}`, async ({ page }) => {
-    await page.goto(rota);
-    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
-    expect(violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
-  });
+  for (const tema of ['light', 'dark'] as const) {
+    test(`axe sem violações em ${rota} (${tema})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: tema });
+      await page.goto(rota);
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+    });
+  }
 }
 
 test('primeiro Tab foca o link de pular para o conteúdo e ele leva ao main', async ({ page }, info) => {
