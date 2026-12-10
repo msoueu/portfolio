@@ -2,9 +2,18 @@
   "nome": "Emylaine Felix",
   "descricao": "Sites sob medida com foco em UI/UX.",
   "nav": [
-    { "rotulo": "Pedidos", "ancora": "pedidos" },
-    { "rotulo": "Serviços", "ancora": "servicos" },
-    { "rotulo": "Contato", "ancora": "contato" }
+    {
+      "rotulo": "Pedidos",
+      "ancora": "pedidos"
+    },
+    {
+      "rotulo": "Serviços",
+      "ancora": "servicos"
+    },
+    {
+      "rotulo": "Contato",
+      "ancora": "contato"
+    }
   ],
   "hero": {
     "titulo": "Sites sob medida para pequenos negócios",
@@ -25,29 +34,62 @@
     "titulo": "Serviços",
     "intro": "O valor de cada pedido é a combinar, depois de uma conversa sobre o que o seu negócio precisa.",
     "itens": [
-      { "nome": "Site institucional", "texto": "A cara do seu negócio na internet, com o contato sempre a um toque." },
-      { "nome": "Cardápio e pedido pelo WhatsApp", "texto": "O cliente monta o pedido no site e ele chega pronto no seu WhatsApp." },
-      { "nome": "Vitrine e portfólio", "texto": "Seus trabalhos organizados para quem quer ver antes de pedir orçamento." },
-      { "nome": "Acessibilidade e manutenção", "texto": "Revisão de um site que já existe, para que todo mundo consiga usar, e cuidado depois que ele está no ar." }
+      {
+        "nome": "Site institucional",
+        "texto": "A cara do seu negócio na internet, com o contato sempre a um toque."
+      },
+      {
+        "nome": "Cardápio e pedido pelo WhatsApp",
+        "texto": "O cliente monta o pedido no site e ele chega pronto no seu WhatsApp."
+      },
+      {
+        "nome": "Vitrine e portfólio",
+        "texto": "Seus trabalhos organizados para quem quer ver antes de pedir orçamento."
+      },
+      {
+        "nome": "Acessibilidade e manutenção",
+        "texto": "Revisão de um site que já existe, para que todo mundo consiga usar, e cuidado depois que ele está no ar."
+      }
     ],
     "valor": "valor a combinar"
   },
   "passos": {
     "titulo": "Como funciona",
     "itens": [
-      { "nome": "Conversa", "texto": "Você conta pelo WhatsApp ou e-mail o que o seu negócio faz e para quem." },
-      { "nome": "Proposta", "texto": "Eu mando o que entra no site, o prazo e o valor, antes de começar." },
-      { "nome": "Entrega", "texto": "O site vai ao ar, e você recebe tudo para cuidar dele." }
+      {
+        "nome": "Conversa",
+        "texto": "Você conta pelo WhatsApp ou e-mail o que o seu negócio faz e para quem."
+      },
+      {
+        "nome": "Proposta",
+        "texto": "Eu mando o que entra no site, o prazo e o valor, antes de começar."
+      },
+      {
+        "nome": "Entrega",
+        "texto": "O site vai ao ar, e você recebe tudo para cuidar dele."
+      }
     ]
   },
   "contato": {
     "titulo": "Contato",
     "intro": "Escolha o canal que for mais fácil para você.",
     "canais": [
-      { "rotulo": "WhatsApp", "valor": "+55 79 8132-1949", "tipo": "whatsapp" },
-      { "rotulo": "E-mail", "valor": "emylainefelixdev@gmail.com", "href": "mailto:emylainefelixdev@gmail.com" },
-      { "rotulo": "GitHub", "valor": "github.com/msoueu", "href": "https://github.com/msoueu" },
-      { "rotulo": "LinkedIn", "valor": "linkedin.com/in/emylaine-felix-dev", "href": "https://www.linkedin.com/in/emylaine-felix-dev/" }
+      {
+        "rotulo": "WhatsApp",
+        "tipo": "whatsapp"
+      },
+      {
+        "rotulo": "E-mail",
+        "tipo": "email"
+      },
+      {
+        "rotulo": "GitHub",
+        "tipo": "github"
+      },
+      {
+        "rotulo": "LinkedIn",
+        "tipo": "linkedin"
+      }
     ]
   },
   "rodape": {

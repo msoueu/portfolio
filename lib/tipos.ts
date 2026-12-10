@@ -31,3 +31,11 @@ export interface Projeto {
   autorizado: boolean;
   ano: number;
 }
+
+/** Contatos oficiais (ADR 005), fonte única em content/contato.json */
+export interface Contato {
+  whatsapp: { exibicao: string; numero: string };
+  email: string;
+  github: string;
+  linkedin: string;
+}

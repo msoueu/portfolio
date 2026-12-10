@@ -1,5 +1,5 @@
-import { lerProjetos, mostrarRascunhos, screenshotExiste, site as siteReal, type Site } from '@/lib/conteudo';
-import type { Projeto } from '@/lib/tipos';
+import { contato as contatoReal, lerProjetos, mostrarRascunhos, screenshotExiste, site as siteReal, type Site } from '@/lib/conteudo';
+import type { Contato, Projeto } from '@/lib/tipos';
 import { linkWhatsapp } from '@/lib/whatsapp';
 import { PageBuilder } from './page-builder';
 import { ProjectCardBuilder } from './project-card-builder';
@@ -10,6 +10,7 @@ interface Dependencias {
   rascunhos: boolean;
   existe: (arquivo: string) => boolean;
   site: Site;
+  contato: Contato;
 }
 
 /** Receitas prontas do portfólio (ADR 001): home() e casePage(slug). */
@@ -17,7 +18,7 @@ export class PortfolioDirector {
   private d: Dependencias;
 
   constructor(d: Partial<Dependencias> = {}) {
-    this.d = { projetos: d.projetos ?? lerProjetos(), rascunhos: d.rascunhos ?? mostrarRascunhos(), existe: d.existe ?? screenshotExiste, site: d.site ?? siteReal };
+    this.d = { projetos: d.projetos ?? lerProjetos(), rascunhos: d.rascunhos ?? mostrarRascunhos(), existe: d.existe ?? screenshotExiste, site: d.site ?? siteReal, contato: d.contato ?? contatoReal };
   }
 
   /** Cases que vão para o build: autorizados, ou todos com selo de rascunho fora da produção (guardrail 25). */
@@ -95,10 +96,20 @@ export class PortfolioDirector {
     return { rotulo, href: linkWhatsapp(mensagem), externo: true };
   }
 
+  /** Canais sempre de content/contato.json; o site.json só dá a ordem e o rótulo. */
   private canais(): Link[] {
-    return this.d.site.contato.canais.map((c) =>
-      c.tipo === 'whatsapp' ? { rotulo: `${c.rotulo}: ${c.valor}`, href: linkWhatsapp(this.d.site.hero.mensagemWhatsapp), externo: true } : { rotulo: `${c.rotulo}: ${c.valor}`, href: c.href!, externo: c.href!.startsWith('http') },
-    );
+    const { contato, site } = this.d;
+    const semProtocolo = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+    const porTipo: Record<string, Omit<Link, 'rotulo'> & { valor: string }> = {
+      whatsapp: { valor: contato.whatsapp.exibicao, href: linkWhatsapp(site.hero.mensagemWhatsapp), externo: true },
+      email: { valor: contato.email, href: `mailto:${contato.email}` },
+      github: { valor: semProtocolo(contato.github), href: contato.github, externo: true },
+      linkedin: { valor: semProtocolo(contato.linkedin), href: contato.linkedin, externo: true },
+    };
+    return site.contato.canais.map((c) => {
+      const { valor, ...link } = porTipo[c.tipo];
+      return { rotulo: `${c.rotulo}: ${valor}`, ...link };
+    });
   }
 
   /** Cabeçalho e rodapé iguais em toda página; prefixo '#' na home e '/#' nas outras. */

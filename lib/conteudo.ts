@@ -1,11 +1,13 @@
 // Leitura do conteúdo no build (ADR 002). Só roda no servidor: a home e as páginas são exportadas como estáticas.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import contatoJson from '@/content/contato.json';
 import site from '@/content/site.json';
-import type { Projeto } from './tipos';
+import type { Contato, Projeto } from './tipos';
 
 export type Site = typeof site;
 export { site };
+export const contato: Contato = contatoJson;
 
 export const PASTA_PROJETOS = join(process.cwd(), 'content/projects');
 
