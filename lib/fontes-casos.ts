@@ -1,9 +1,10 @@
 // Guardrail 16: a fonte temática de um case só é usada na página dele; preload: false, como as secundárias da confeitaria.
-import { Archivo_Black, EB_Garamond, Fredoka } from 'next/font/google';
+// Arquivos em app/fonts (OFL, latin + latin-ext), sem buscar nada no Google no build (ADR 006).
+import localFont from 'next/font/local';
 
-const garamond = EB_Garamond({ subsets: ['latin'], weight: ['500'], display: 'swap', preload: false });
-const fredoka = Fredoka({ subsets: ['latin'], weight: ['600'], display: 'swap', preload: false });
-const archivo = Archivo_Black({ subsets: ['latin'], weight: '400', display: 'swap', preload: false });
+const garamond = localFont({ src: '../app/fonts/eb-garamond.woff2', weight: '500', display: 'swap', preload: false, adjustFontFallback: 'Times New Roman' });
+const fredoka = localFont({ src: '../app/fonts/fredoka.woff2', weight: '600', display: 'swap', preload: false, adjustFontFallback: 'Arial' });
+const archivo = localFont({ src: '../app/fonts/archivo-black.woff2', weight: '400', display: 'swap', preload: false, adjustFontFallback: 'Arial' });
 
 const porFamilia: Record<string, string> = {
   'EB Garamond': garamond.className,

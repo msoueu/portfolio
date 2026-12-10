@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from 'next';
-import { Martian_Mono, Reenie_Beanie, Schibsted_Grotesk } from 'next/font/google';
+import localFont from 'next/font/local';
 import { scriptTema } from '@/components/BotaoTema';
 import { TransicaoNavegacao } from '@/components/TransicaoNavegacao';
 import { jsonLdPessoa, metadataBase } from '@/lib/seo';
 import './globals.css';
 
 // O <main id="conteudo"> fica no RenderPagina, depois do cabeçalho (o skip link pula a navegação).
-// Direção Talão de Pedido: impresso do talão, numeração e caneta (3 famílias, guardrail 16)
-const impresso = Schibsted_Grotesk({ subsets: ['latin'], weight: ['400', '500', '700'], display: 'swap', variable: '--fonte-impresso' });
-const numeros = Martian_Mono({ subsets: ['latin'], weight: '400', display: 'swap', variable: '--fonte-numeros', preload: false });
-const caneta = Reenie_Beanie({ subsets: ['latin'], weight: '400', display: 'swap', variable: '--fonte-caneta', preload: false });
+// Direção Talão de Pedido: impresso do talão, numeração e caneta (3 famílias, guardrail 16).
+// Fontes no próprio repositório (app/fonts, OFL, latin + latin-ext): o build não depende do Google (ADR 006).
+const impresso = localFont({ src: './fonts/schibsted-grotesk.woff2', weight: '400 700', display: 'swap', variable: '--fonte-impresso', adjustFontFallback: 'Arial' });
+const numeros = localFont({ src: './fonts/martian-mono.woff2', weight: '400', display: 'swap', variable: '--fonte-numeros', preload: false, adjustFontFallback: false });
+const caneta = localFont({ src: './fonts/reenie-beanie.woff2', weight: '400', display: 'swap', variable: '--fonte-caneta', preload: false, adjustFontFallback: false });
 
 // ADR 008: o Pages não deixa configurar cabeçalhos, então a CSP vai por <meta>.
 // form-action 'none': o contato só abre o WhatsApp pelo JavaScript (ADR 005). frame-ancestors não vale em <meta>.
